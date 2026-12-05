@@ -85,7 +85,7 @@ function router() {
     const cfg = await db.getDoc(`tenants/${req.params.tid}/config/main`); const conns = await db.getDoc(`tenants/${req.params.tid}/config/connections`);
     const w = (conns.exists && conns.data.web && conns.data.web.data) || {};
     const A = require("./asesor").cfgOf(cfg.data); const ases = A.on && ["pro", "empresarial"].includes(t.plan);
-    res.json({ company: cfg.data?.company || t.name, assistant: cfg.data?.assistant || "Asistente", greeting: w.greeting || "Hola, ¿en qué le podemos ayudar?", color: w.color || "#0B4F8A", asesor: ases, wa: ases && A.wa ? A.wa : "" });
+    res.json({ company: cfg.data?.company || t.name, assistant: cfg.data?.assistant || "Asistente", greeting: w.greeting || "Hola, ¿en qué le podemos ayudar?", color: w.color || "#0B508B", asesor: ases, wa: ases && A.wa ? A.wa : "" });
   });
   r.post("/api/public/:tid/chat", cors, limit(20), async (req, res) => {
     const { sid, text, name } = req.body || {}; const tid = req.params.tid;
@@ -145,9 +145,9 @@ function formPage(tid, company, priv) {
   return `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Contacto · ${esc(company)}</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Public+Sans:wght@400;600&display=swap">
 <style>body{margin:0;background:#F4F8FB;color:#1C2B39;font-family:"Public Sans",system-ui,sans-serif}main{max-width:480px;margin:0 auto;padding:24px 16px}
-.card{background:#fff;border-radius:12px;padding:20px;border:1px solid #DCE5EE}h1{font-family:"Barlow Condensed",sans-serif;font-size:30px;margin:0 0 4px;color:#0B4F8A}
+.card{background:#fff;border-radius:12px;padding:20px;border:1px solid #DCE5EE}h1{font-family:"Barlow Condensed",sans-serif;font-size:30px;margin:0 0 4px;color:#0B508B}
 label{display:block;font-size:13px;font-weight:600;margin-top:12px}input,textarea{width:100%;box-sizing:border-box;margin-top:4px;padding:10px;border:1px solid #DCE5EE;border-radius:8px;font:inherit}
-button{margin-top:16px;width:100%;padding:12px;border:0;border-radius:8px;background:#14A38B;color:#fff;font-weight:600;font-size:15px;cursor:pointer}.ok{color:#1F8A4C;font-weight:600}.err{color:#B93A27}
+button{margin-top:16px;width:100%;padding:12px;border:0;border-radius:8px;background:#1866B0;color:#fff;font-weight:600;font-size:15px;cursor:pointer}.ok{color:#1F8A4C;font-weight:600}.err{color:#B93A27}
 .chk{display:flex;gap:8px;font-weight:400;align-items:flex-start}.chk input{width:auto;margin-top:3px}</style></head><body><main><div class="card">
 <h1>${esc(company)}</h1><p style="margin:0;color:#5D6B78">Déjenos sus datos y le escribimos en minutos.</p>
 <form id="f"><label>Nombre completo<input name="name" required></label><label>Celular<input name="phone" inputmode="tel"></label><label>Correo<input name="email" type="email"></label>
@@ -162,7 +162,7 @@ if(r.ok){f.innerHTML='<p class="ok">'+j.thanks+'</p>'}else{m.className="err";m.t
 // Burbuja de chat para pegar en cualquier sitio web
 const WIDGET = `(function(){var s=document.currentScript,T=s.getAttribute("data-empresa"),B=(new URL(s.src)).origin,C=s.getAttribute("data-color");
 if(!T||window.__gcw)return;window.__gcw=1;var sid=localStorage.getItem("gcw_"+T);if(!sid){sid=Math.random().toString(36).slice(2)+Date.now().toString(36);try{localStorage.setItem("gcw_"+T,sid)}catch(e){}}
-var last=0,open=false,info={company:"",greeting:"Hola, ¿en qué le podemos ayudar?",color:C||"#0B4F8A"};
+var last=0,open=false,info={company:"",greeting:"Hola, ¿en qué le podemos ayudar?",color:C||"#0B508B"};
 var st=document.createElement("style");st.textContent=".gcw-b{position:fixed;right:18px;bottom:18px;width:58px;height:58px;border-radius:50%;border:0;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.25);z-index:2147483000;color:#fff;font:600 24px system-ui}.gcw-p{position:fixed;right:18px;bottom:88px;width:340px;max-width:calc(100vw - 36px);height:460px;max-height:calc(100vh - 120px);background:#fff;border-radius:14px;box-shadow:0 12px 32px rgba(0,0,0,.25);display:none;flex-direction:column;overflow:hidden;z-index:2147483000;font:14px system-ui;color:#1C2B39}.gcw-h{padding:12px 14px;color:#fff;font-weight:600}.gcw-m{flex:1;overflow:auto;padding:12px;background:#F4F8FB;display:flex;flex-direction:column;gap:8px}.gcw-x{max-width:82%;padding:8px 11px;border-radius:12px;white-space:pre-wrap;word-wrap:break-word}.gcw-c{align-self:flex-end;background:#fff;border:1px solid #DCE5EE}.gcw-e{align-self:flex-start;background:#DCE6EC}.gcw-f{display:flex;gap:6px;padding:8px;border-top:1px solid #DCE5EE}.gcw-f input{flex:1;padding:9px;border:1px solid #DCE5EE;border-radius:8px;font:inherit}.gcw-f button{border:0;border-radius:8px;padding:0 14px;color:#fff;font-weight:600;cursor:pointer}";document.head.appendChild(st);
 var b=document.createElement("button");b.className="gcw-b";b.setAttribute("aria-label","Abrir chat");b.textContent="💬";var p=document.createElement("div");p.className="gcw-p";p.innerHTML='<div class="gcw-h"></div><div class="gcw-m"></div><form class="gcw-f"><input placeholder="Escriba su mensaje" aria-label="Mensaje"><button>Enviar</button></form>';
 document.body.appendChild(b);document.body.appendChild(p);var H=p.querySelector(".gcw-h"),M=p.querySelector(".gcw-m"),F=p.querySelector("form"),I=F.querySelector("input");

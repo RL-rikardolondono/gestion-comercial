@@ -2,7 +2,7 @@
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="gc-api" content="https://api-comercial.skynetgenesis.com">
 <style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif;background:#F4F8FB}img{max-width:100%}[hidden]{display:none!important}</style>
-<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icono.svg" type="image/svg+xml"><meta name="theme-color" content="#0B4F8A">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icono.svg" type="image/svg+xml"><meta name="theme-color" content="#0B508B">
 <script src="shim.js?v=20261118b"></script>
 <script>if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});</script>
 <script src="https://skynetgenesis.com/pago-exterior.js" defer></script>
@@ -17,11 +17,11 @@
   /* Paleta de SkyNet Genesis (tomada de FamilIA Salud, oct 2026). Solo modo claro. */
   --bg:#F4F8FB; --surface:#FFFFFF; --surface-2:#E8F1FA; --line:#DCE5EE;
   --ink:#1C2B39; --ink-2:#5D6B78; --ink-3:#6E7C89;
-  --accent:#0B4F8A; --accent-2:#1867B0; --accent-ink:#FFFFFF; --accent-soft:#E8F1FA;
-  --signal:#14A38B; --signal-dark:#0E8571; --signal-ink:#FFFFFF; --signal-soft:#E3F6F2;
+  --accent:#0B508B; --accent-2:#1866B0; --accent-ink:#FFFFFF; --accent-soft:#E8F1FA;
+  --signal:#1866B0; --signal-dark:#13599C; --signal-ink:#FFFFFF; --signal-soft:#E8F1FA;
   --wa:#1F8A4C; --wa-soft:#DDF1E4;
   --ok:#1F8A4C; --ok-soft:#DDF1E4; --warn:#9A6400; --warn-soft:#FBF0D9; --bad:#B93A27; --bad-soft:#F8E1DC;
-  --bubble-in:#FFFFFF; --bubble-bot:#E8F1FA; --bubble-auto:#E3F6F2; --bubble-agent:#EEF3F8;
+  --bubble-in:#FFFFFF; --bubble-bot:#E8F1FA; --bubble-auto:#E8F1FA; --bubble-agent:#EEF3F8;
   --rail:#FFFFFF; --rail-ink:#1C2B39; --rail-dim:#5D6B78;
   --shadow:0 1px 3px rgba(11,79,138,.08),0 4px 14px rgba(11,79,138,.06);
   --f-display:"Barlow Condensed", "Arial Narrow", system-ui, sans-serif;
@@ -224,8 +224,8 @@ table.heat{width:auto}table.heat td{width:22px;min-width:22px;height:20px;paddin
 .nav button:focus-visible{outline:2px solid var(--accent)}
 .rail-foot{color:var(--ink-2)}
 .userbar{box-shadow:var(--shadow);border-color:transparent}
-.btn.primary{background:#14A38B;border-color:#14A38B;color:#FFFFFF} /* directiva: acción principal en verde azulado con letras blancas */
-.btn.primary:hover{background:#0E8571;border-color:#0E8571;filter:none}
+.btn.primary{background:#1866B0;border-color:#1866B0;color:#FFFFFF} /* directiva: acción principal en verde azulado con letras blancas */
+.btn.primary:hover{background:#13599C;border-color:#13599C;filter:none}
 .btn.warm{background:var(--signal);border-color:var(--signal);color:#FFFFFF}
 .btn.warm:hover{background:var(--signal-dark)}
 .head h1{color:var(--accent)}
@@ -235,7 +235,7 @@ td select{min-width:128px}
 .sg-brand{display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--ink-2)}
 .sg-brand svg{width:22px;height:22px;flex:none}
 .sg-brand b{font-family:var(--f-display);font-weight:700;letter-spacing:.02em;font-size:13px;line-height:1}
-.sg-brand b .s{color:#0B4F8A}.sg-brand b .g{color:#14A38B}
+.sg-brand b .s{color:#0B508B}.sg-brand b .g{color:#1866B0}
 /* Directiva de pantallas (20 oct 2026): casillas blancas con borde, fechas y listas en blanco, avisos grandes azules, menú por secciones */
 input[type=checkbox]{appearance:none;-webkit-appearance:none;width:18px;height:18px;min-width:18px;border:1.5px solid #8FA3B5;border-radius:4px;background:#FFFFFF;display:inline-grid;place-content:center;margin:0;cursor:pointer;vertical-align:middle}
 input[type=checkbox]:checked{background:var(--accent);border-color:var(--accent)}
@@ -245,13 +245,13 @@ input[type=checkbox]:disabled{opacity:.5;cursor:not-allowed}
 input[type=date],input[type=datetime-local],input[type=time],input[type=month],select{background:#FFFFFF!important;color:#1C2B39!important;color-scheme:light;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:inherit}
 input[type=date]::-webkit-calendar-picker-indicator,input[type=datetime-local]::-webkit-calendar-picker-indicator,input[type=time]::-webkit-calendar-picker-indicator{filter:none;opacity:.7;cursor:pointer}
 option{background:#FFFFFF;color:#1C2B39}
-.toast{background:linear-gradient(135deg,#0B4F8A,#1867B0)!important;color:#FFFFFF!important;font-size:16px!important;font-weight:600;padding:16px 22px!important;border-radius:12px!important;box-shadow:0 10px 30px rgba(11,79,138,.28);min-width:min(320px,90vw);max-width:min(560px,92vw);text-align:center;line-height:1.4;top:84px;bottom:auto!important}
-.nav .sec{font-family:var(--f-display);font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#0B4F8A;padding:12px 10px 4px;display:flex;align-items:center;gap:6px}
-.nav .sec::before{content:"";width:6px;height:6px;border-radius:99px;background:#14A38B}
+.toast{background:linear-gradient(135deg,#0B508B,#1866B0)!important;color:#FFFFFF!important;font-size:16px!important;font-weight:600;padding:16px 22px!important;border-radius:12px!important;box-shadow:0 10px 30px rgba(11,79,138,.28);min-width:min(320px,90vw);max-width:min(560px,92vw);text-align:center;line-height:1.4;top:84px;bottom:auto!important}
+.nav .sec{font-family:var(--f-display);font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#0B508B;padding:12px 10px 4px;display:flex;align-items:center;gap:6px}
+.nav .sec::before{content:"";width:6px;height:6px;border-radius:99px;background:#1866B0}
 .nav .sec:first-child{padding-top:2px}
-.nav button[aria-current="page"]{background:#14A38B!important;color:#FFFFFF!important}
+.nav button[aria-current="page"]{background:#1866B0!important;color:#FFFFFF!important}
 .demo-bar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:#FFFFFF;border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(11,79,138,.12);padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
-.demo-bar b{color:#0B4F8A}
+.demo-bar b{color:#0B508B}
 body.has-demo-bar main,body.has-demo-bar .main{padding-bottom:90px}
 @media (max-width:860px){.nav .sec{display:none}}
 </style>
@@ -1317,7 +1317,7 @@ function vKB(){
 /* ---------- connectors ---------- */
 const CONNECTORS = [
   {id:"web", title:"Chat para la página web", desc:"Burbuja de chat en el sitio de la empresa: WordPress, SiteGround, Wix o cualquier página.",
-    fields:[{k:"domain",l:"Dominio del sitio",ph:"www.suempresa.com"},{k:"color",l:"Color del botón",type:"color",def:"#0B4F8A"},{k:"greeting",l:"Saludo inicial",ph:"Hola, ¿en qué le podemos ayudar?"}],
+    fields:[{k:"domain",l:"Dominio del sitio",ph:"www.suempresa.com"},{k:"color",l:"Color del botón",type:"color",def:"#0B508B"},{k:"greeting",l:"Saludo inicial",ph:"Hola, ¿en qué le podemos ayudar?"}],
     steps:["Escriba el dominio donde irá el chat y personalice el saludo.","Copie el código y péguelo antes de la etiqueta </body> del sitio. En WordPress se usa un plugin para insertar código en el pie de página.","Abra la página y verifique que aparece la burbuja de chat."], out:"snippet"},
   {id:"form", title:"Formulario de contacto", desc:"Formulario propio con enlace directo o para pegar en la web. Cada envío entra como prospecto con respuesta inmediata.",
     fields:[{k:"notify",l:"Correo que recibe el aviso de cada solicitud",ph:"ventas@suempresa.com"},{k:"thanks",l:"Mensaje en pantalla al enviar",ph:"Gracias, en minutos le escribimos."}],
@@ -1365,7 +1365,7 @@ function wizard(c){
     return `<label class="f">${f.l}<input type="text" id="cw-${f.k}" value="${esc(v)}" placeholder="${esc(f.ph||"")}" ${edit?"":"disabled"}></label>`; };
   const snippet=`<!-- Chat de ${S.config.company} -->
 <script src="${PUBLIC_BASE}/widget.js"
-        data-empresa="${slug}" data-color="${d.color||"#0B4F8A"}" async><\/script>`;
+        data-empresa="${slug}" data-color="${d.color||"#0B508B"}" async><\/script>`;
   const extra = c.out==="snippet" ? `<h3 style="margin-top:14px">Código para pegar en el sitio</h3><div class="code">${esc(snippet)}</div><div class="row" style="margin-top:6px"><button class="btn sm" data-copy="snippet">Copiar código</button></div>`
     : c.out==="api" ? `<h3 style="margin-top:14px">Dirección de entrada de prospectos</h3><div class="code">POST ${PUBLIC_BASE}/api/v1/${slug}/prospectos
 Encabezado: Authorization: Bearer (clave que se genera al activar)
@@ -1998,7 +1998,7 @@ function cuentaCobroPDF(b){
   const t=S.tenants.get(b.tid)||{}, e=billCfg().emitter, doc=new J({unit:"mm",format:"letter"});
   const n=b.ccNumber||("CC-"+String(b.number||"").replace(/\D/g,"").padStart(4,"0"));
   let y=22; const L=(txt,size=11,bold=false,x=20)=>{ doc.setFont("helvetica",bold?"bold":"normal"); doc.setFontSize(size); const lines=doc.splitTextToSize(String(txt),175); doc.text(lines,x,y); y+=lines.length*size*0.42+2; };
-  doc.setFillColor(11,79,138); doc.rect(0,0,216,12,"F"); doc.setFillColor(20,163,139); doc.rect(0,12,216,1.5,"F");
+  doc.setFillColor(11,79,138); doc.rect(0,0,216,12,"F"); doc.setFillColor(24,102,176); doc.rect(0,12,216,1.5,"F");
   L(`${e.city||""}, ${new Date(now()).toLocaleDateString("es-CO",{day:"numeric",month:"long",year:"numeric"})}`,10); y+=2;
   L(`CUENTA DE COBRO No. ${n}`,15,true); y+=4;
   L(`${t.razon||b.tenantName}`,11,true); L(`NIT: ${t.nit||"________________"}`,11); y+=4;
@@ -2331,7 +2331,7 @@ function reciboPDF(r){
   const J=window.jspdf&&window.jspdf.jsPDF; if(!J){ toast("No se pudo cargar el generador de PDF. Revise su conexión."); return null; }
   const e=billCfg().emitter, t=S.tenants.get(r.tid)||{}, doc=new J({unit:"mm",format:"letter"}); const n="RC-"+String(r.receiptN||0).padStart(4,"0");
   let y=24; const L=(txt,size=11,bold=false)=>{ doc.setFont("helvetica",bold?"bold":"normal"); doc.setFontSize(size); const lines=doc.splitTextToSize(String(txt),175); doc.text(lines,20,y); y+=lines.length*size*0.42+2; };
-  doc.setFillColor(11,79,138); doc.rect(0,0,216,12,"F"); doc.setFillColor(20,163,139); doc.rect(0,12,216,1.5,"F");
+  doc.setFillColor(11,79,138); doc.rect(0,0,216,12,"F"); doc.setFillColor(24,102,176); doc.rect(0,12,216,1.5,"F");
   L(`RECIBO DE PAGO No. ${n}`,15,true); y+=2;
   L(`Fecha: ${new Date(r.at||now()).toLocaleDateString("es-CO",{day:"numeric",month:"long",year:"numeric"})}`,10); y+=4;
   L("RECIBIMOS DE:",11,true); L(`${t.razon||r.tenantName||""}`,12,true); if(t.nit) L(`NIT: ${t.nit}`); y+=2;
