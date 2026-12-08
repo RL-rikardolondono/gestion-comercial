@@ -1,5 +1,5 @@
 // Envío real por cada canal: Messenger / Instagram (Graph API) y correo (Brevo o SMTP).
-// Agente-IA no envía WhatsApp (directiva de SkyNet Genesis): WhatsApp solo es el botón de soporte.
+// WhatsApp va en whatsapp.js (API oficial de Meta, un número por empresa).
 const crypto = require("crypto");
 const nodemailer = require("nodemailer");
 const GRAPH = `https://graph.facebook.com/${process.env.GRAPH_VERSION || "v22.0"}`;

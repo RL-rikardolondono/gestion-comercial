@@ -80,7 +80,7 @@ main{padding-block:24px 48px;padding-inline:28px;min-width:0}
 .mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
 .chip{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--surface-2);color:var(--ink-2);white-space:nowrap}
 .chip.wa{background:#DCF5E3;color:#166B3A}.chip.web{background:var(--accent-soft);color:var(--accent)}.chip.email{background:var(--bubble-agent);color:#3B4E8C}
-.chip.form{background:var(--warn-soft);color:var(--warn)}.chip.ig{background:#F6DDEB;color:#9B2A63}.chip.fb{background:#DDE6F8;color:#2D4E9B}
+.chip.form{background:var(--warn-soft);color:var(--warn)}.chip.ig{background:#F6DDEB;color:#9B2A63}.chip.fb{background:#DDE6F8;color:#2D4E9B}.chip.wa{background:#DCF3E5;color:#1F8A4C}
 .chip.csv,.chip.manual{background:var(--surface-2);color:var(--ink-2)}
 .chip.due{background:var(--signal-soft);color:var(--signal)}
 .chip.hand{background:var(--bad-soft);color:var(--bad)}
@@ -478,7 +478,7 @@ const PUBLIC_BASE = window.GC_API || "https://api-comercial.skynetgenesis.com";
 /* ---------- constants ---------- */
 const CHANNELS = {
   web:{label:"Chat web",cls:"web"}, email:{label:"Correo",cls:"email"},
-  form:{label:"Formulario",cls:"form"}, instagram:{label:"Instagram",cls:"ig"}, facebook:{label:"Facebook",cls:"fb"},
+  form:{label:"Formulario",cls:"form"}, instagram:{label:"Instagram",cls:"ig"}, facebook:{label:"Facebook",cls:"fb"}, whatsapp:{label:"WhatsApp",cls:"wa"},
   fbleads:{label:"Anuncios Meta",cls:"fb"}, sheets:{label:"Google Sheets",cls:"form"}, webhook:{label:"Webhook / API",cls:"manual"},
   database:{label:"Base de datos",cls:"csv"}, csv:{label:"Importado",cls:"csv"}, manual:{label:"Manual",cls:"manual"}
 };
@@ -486,9 +486,9 @@ const PLANS = {
   basico:{label:"Básico", priceKey:"basic", maxConv:500, maxUsers:2, improvements:0, priority:"Normal",
     channels:["web","form"], feats:["autoReply","board","csv"]},
   pro:{label:"Profesional", priceKey:"pro", maxConv:2000, maxUsers:5, improvements:1, priority:"Normal",
-    channels:["web","form","instagram","facebook","fbleads"], feats:["autoReply","board","csv","followup","collect","care","ia"]},
+    channels:["web","form","whatsapp","instagram","facebook","fbleads"], feats:["autoReply","board","csv","followup","collect","care","ia"]},
   empresarial:{label:"Empresarial", priceKey:"biz", sedesIncl:1, maxConv:10000, maxUsers:50, improvements:2, priority:"Alta",
-    channels:["web","form","instagram","facebook","fbleads","webhook"], feats:["autoReply","board","csv","followup","collect","care","ia","sedes","reports","api"]}
+    channels:["web","form","whatsapp","instagram","facebook","fbleads","webhook"], feats:["autoReply","board","csv","followup","collect","care","ia","sedes","reports","api"]}
 };
 const PLAN_ORDER = ["basico","pro","empresarial"];
 const FEAT_LABEL = {ia:"SofIA con inteligencia artificial (paquetes)", care:"Posventa y fidelización automática", collect:"Recordatorios de pago", followup:"Seguimiento automático", sedes:"Varias sedes", reports:"Informes mensuales", api:"Conexión con bases de datos y API"};
@@ -1322,6 +1322,10 @@ const CONNECTORS = [
   {id:"form", title:"Formulario de contacto", desc:"Formulario propio con enlace directo o para pegar en la web. Cada envío entra como prospecto con respuesta inmediata.",
     fields:[{k:"notify",l:"Correo que recibe el aviso de cada solicitud",ph:"ventas@suempresa.com"},{k:"thanks",l:"Mensaje en pantalla al enviar",ph:"Gracias, en minutos le escribimos."}],
     steps:["Escriba el correo que recibirá los avisos.","Comparta el enlace del formulario en redes, anuncios o códigos QR, o pegue el código en su web.","Pruebe el formulario de la derecha para ver cómo llega."], out:"form"},
+  {id:"whatsapp", title:"WhatsApp", desc:"SofIA responde el WhatsApp de la empresa con la API oficial de Meta: los mensajes entran a la misma bandeja.",
+    fields:[],
+    steps:["Tenga un número propio para la empresa (puede ser una SIM nueva o un teléfono fijo) que NO esté instalado en la app de WhatsApp del celular.","Pulse «Conectar WhatsApp», entre con la cuenta de Facebook de la empresa, cree o elija su cuenta de WhatsApp Business y registre el número con el código que le llega por mensaje o llamada.","Agregue en Meta la tarjeta de la empresa para lo que Meta cobra por WhatsApp (en Colombia, las primeras 1.000 respuestas de cada mes son gratis).","Escríbale un mensaje de prueba al número desde otro celular."],
+    note:"Desde ese momento el número se atiende en Agente-IA (SofIA y su equipo), no en la app de WhatsApp del celular."},
   {id:"instagram", title:"Instagram (mensajes directos)", desc:"Los mensajes directos de Instagram llegan a la misma bandeja y el asistente los responde.",
     fields:[{k:"user",l:"Usuario de Instagram",ph:"@suempresa"},{k:"page",l:"Página de Facebook vinculada",ph:"facebook.com/suempresa"}],
     steps:["La cuenta de Instagram debe ser profesional (empresa o creador).","Vincularla a la página de Facebook de la empresa desde la configuración de Instagram.","En Instagram, activar Configuración > Mensajes > Permitir acceso a mensajes.","Pulse «Conectar con Facebook», entre con la cuenta que administra la página y autorice a Agente-IA."]},
@@ -1387,12 +1391,12 @@ Cuerpo JSON: {"nombre":"...","telefono":"...","correo":"...","interes":"..."}</d
     <p><span class="chip ${(CONN_STATUS[st.status]||CONN_STATUS.none)[1]}">${(CONN_STATUS[st.status]||CONN_STATUS.none)[0]}</span>${st.requestedAt?` <span class="muted">Solicitado ${ago(st.requestedAt)}</span>`:""}${st.activatedAt?` <span class="muted">· Activado ${ago(st.activatedAt)}</span>`:""}</p>
     <h3>Pasos</h3><ol style="margin:0 0 12px;padding-left:20px;display:flex;flex-direction:column;gap:6px;color:var(--ink-2)">${c.steps.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>
     ${c.note?`<p class="note">${esc(c.note)}</p>`:""}
-    ${META_CH.includes(c.id)?metaBox():""}
-    ${META_CH.includes(c.id)&&S.meta&&S.meta.conectada?"":`<div class="fields">${c.fields.map(field).join("")}</div>`}
-    <div class="row" style="margin-top:12px">${META_CH.includes(c.id)&&S.meta&&S.meta.listo?"":edit?`<button class="btn primary" data-act="connsave">${st.status==="none"?"Guardar y solicitar activación":"Guardar cambios"}</button>`:'<span class="muted">Solo el administrador puede cambiar las conexiones.</span>'}
+    ${META_CH.includes(c.id)?metaBox():c.id==="whatsapp"?waBox():""}
+    ${(META_CH.includes(c.id)&&S.meta&&S.meta.conectada)||c.id==="whatsapp"?"":`<div class="fields">${c.fields.map(field).join("")}</div>`}
+    <div class="row" style="margin-top:12px">${(META_CH.includes(c.id)&&S.meta&&S.meta.listo)||c.id==="whatsapp"?"":edit?`<button class="btn primary" data-act="connsave">${st.status==="none"?"Guardar y solicitar activación":"Guardar cambios"}</button>`:'<span class="muted">Solo el administrador puede cambiar las conexiones.</span>'}
       ${isProv()&&st.status!=="none"&&st.status!=="activo"?'<button class="btn warm" data-act="connactivate">Marcar como activo</button>':""}
-      ${!(META_CH.includes(c.id)&&S.meta&&S.meta.listo)&&(isProv()||can("config"))&&st.status==="activo"?'<button class="btn ghost" data-act="connpause">Pausar</button>':""}
-      ${!(META_CH.includes(c.id)&&S.meta&&S.meta.listo)&&can("config")&&st.status!=="none"?'<button class="btn ghost" data-act="connreset">Desconectar</button>':""}</div>
+      ${!(META_CH.includes(c.id)&&S.meta&&S.meta.listo)&&c.id!=="whatsapp"&&(isProv()||can("config"))&&st.status==="activo"?'<button class="btn ghost" data-act="connpause">Pausar</button>':""}
+      ${!(META_CH.includes(c.id)&&S.meta&&S.meta.listo)&&c.id!=="whatsapp"&&can("config")&&st.status!=="none"?'<button class="btn ghost" data-act="connreset">Desconectar</button>':""}</div>
     ${SRV&&isProv()&&SECRET_FIELDS[c.id]?`<h3 style="margin-top:14px">Credenciales de activación (solo usted las ve)</h3><p class="muted" style="font-size:12.5px;margin-top:-4px">Se guardan cifradas en el servidor y nunca se muestran de nuevo. ${S.secHas?.length?"Ya guardadas: "+S.secHas.join(", "):""}</p>
       <div class="fields">${SECRET_FIELDS[c.id].map(([k,lb])=>`<label class="f">${lb}<input type="text" id="sec-${k}" autocomplete="off"></label>`).join("")}</div>
       <div class="row" style="margin-top:8px"><button class="btn sm primary" data-srv="secrets|${c.id}">Guardar credenciales</button></div>`:""}
@@ -1426,6 +1430,33 @@ document.addEventListener("click", async e=>{
 // Al volver de la ventana de Meta (#conexiones?meta=…)
 function metaVolver(){ const q=(location.hash.match(/[?&]meta=(\w+)/)||[])[1]; if(!q) return; history.replaceState(null,"",location.pathname);
   S.view="conexiones"; S.wizard="facebook"; S.metaOpen=true; S.meta=null; S.metaMsg=META_MSG[q]||(q==="una"?"Autorización recibida. Conectando su página…":q==="elegir"?"Autorización recibida. Elija abajo la página de la empresa.":""); S.metaAuto=(q==="una"); render(); }
+
+/* ---------- WhatsApp (API oficial de Meta, un número por empresa) ---------- */
+const WA_MSG={vencido:"La autorización tardó demasiado. Pulse otra vez «Conectar WhatsApp».",cancelado:"No se completó el registro en Meta.",sinnumero:"No encontramos ningún número de WhatsApp autorizado. Pulse otra vez «Conectar WhatsApp» y registre el número de la empresa.",error:"Meta no respondió bien. Intente de nuevo en unos minutos."};
+function waCargar(){ if(!SRV||S.waCargando) return; S.waCargando=true; window.GC_req("GET","/api/wa/estado"+(isProv()?"?tid="+encodeURIComponent(S.tid):"")).then(r=>{ S.wa=r; S.waCargando=false;
+  if(r.pendientes&&r.pendientes.length===1&&S.waAuto){ S.waAuto=false; waElegir(r.pendientes[0].id); } render(); }).catch(()=>{ S.waCargando=false; }); }
+async function waElegir(id){ try{ S.waMsg="Conectando el número…"; render(); const r=await window.GC_req("POST","/api/wa/elegir",{id}); S.waMsg=`Listo: el número ${r.numero}${r.nombre?" ("+r.nombre+")":""} quedó conectado. Escríbale un mensaje de prueba desde otro celular.`; S.wa=null; render(); }catch(err){ S.waMsg=err.message||"No se pudo conectar."; render(); } }
+function waBox(){
+  if(!SRV) return `<p class="note">En la demostración no se conectan números reales.</p>`;
+  const m=S.wa; if(!m){ waCargar(); return `<p class="muted">Revisando la conexión de WhatsApp…</p>`; }
+  const adm=me().role==="admin"&&!isProv();
+  let h=`<div class="panel" style="background:var(--soft-blue,#E8F1FA);margin:8px 0 12px">`;
+  if(S.waMsg) h+=`<p class="note" style="margin-top:0">${esc(S.waMsg)}</p>`;
+  if(m.conectado) h+=`<p style="margin:0 0 8px"><b>Conectado:</b> ${esc(m.numero)}${m.nombre?" · "+esc(m.nombre):""}. SofIA responde los mensajes de WhatsApp.</p>`+(adm?`<div class="row"><button class="btn sm" data-wa="conectar">Cambiar de número</button><button class="btn sm ghost" data-wa="desconectar">Desconectar</button></div>`:"");
+  else if(m.pendientes&&m.pendientes.length) h+=`<p style="margin:0 0 8px"><b>Elija el número de la empresa:</b></p><div class="row" style="flex-wrap:wrap">${m.pendientes.map(p=>`<button class="btn sm primary" data-wa="elegir|${esc(p.id)}">${esc(p.numero)}${p.nombre?" · "+esc(p.nombre):""}</button>`).join("")}</div>`;
+  else if(!m.listo) h+=`<p style="margin:0">La conexión de WhatsApp se está habilitando con Meta. Le avisaremos por correo apenas esté lista; no tiene que hacer nada más.</p>`;
+  else if(!m.plan) h+=`<p style="margin:0">WhatsApp está en los planes Profesional y Empresarial, con la cuenta al día.</p>`;
+  else h+=adm?`<p style="margin:0 0 8px">Pulse el botón y siga los pasos de Meta. Tenga a la mano el número nuevo de la empresa para recibir el código.</p><button class="btn primary" data-wa="conectar">Conectar WhatsApp</button>`:`<p style="margin:0">El administrador de la empresa conecta WhatsApp desde aquí.</p>`;
+  return h+`</div>`;
+}
+document.addEventListener("click", async e=>{
+  const b=e.target.closest("[data-wa]"); if(!b) return; const [a,arg]=b.dataset.wa.split("|");
+  if(a==="conectar"){ b.disabled=true; try{ const r=await window.GC_req("POST","/api/wa/conectar",{}); location.href=r.url; }catch(err){ b.disabled=false; toast(err.message); } return; }
+  if(a==="elegir"){ waElegir(arg); return; }
+  if(a==="desconectar"){ if(b.dataset.ok!=="1"){ b.dataset.ok="1"; b.textContent="Pulse otra vez para desconectar"; return; } try{ await window.GC_req("POST","/api/wa/desconectar",{}); S.wa=null; S.waMsg="WhatsApp quedó desconectado: SofIA ya no responde ese número."; render(); }catch(err){ toast(err.message); } }
+});
+function waVolver(){ const q=(location.hash.match(/[?&]wa=(\w+)/)||[])[1]; if(!q) return; history.replaceState(null,"",location.pathname);
+  S.view="conexiones"; S.wizard="whatsapp"; S.wa=null; S.waMsg=WA_MSG[q]||(q==="uno"?"Autorización recibida. Conectando su número…":q==="elegir"?"Autorización recibida. Elija abajo el número de la empresa.":""); S.waAuto=(q==="uno"); render(); }
 const SECRET_FIELDS={instagram:[["ig_id","Identificador de la cuenta de Instagram"],["page_token","Token de la página"]], facebook:[["page_id","Identificador de la página"],["page_token","Token de la página"]], fbleads:[["page_id","Identificador de la página"],["page_token","Token de la página"]]};
 
 /* ---------- sedes ---------- */
@@ -3026,7 +3057,7 @@ render();
   db.collection("billing").onSnapshot(snap=>{ S.billing=toMap(snap); render(); }, ()=>{});
   db.collection("boldpagos").onSnapshot(snap=>{ S.boldpagos=toMap(snap); render(); }, ()=>{});
   if(window.GC_USER&&window.GC_USER.staff&&window.GC_req){ window.GC_req("GET","/api/bold/recibos").then(j=>{ S.boldRevisar=j.revisar||[]; render(); }).catch(()=>{}); }
-  boldVolver(); metaVolver();
+  boldVolver(); metaVolver(); waVolver();
   db.collection("tickets").onSnapshot(snap=>{ S.tickets=toMap(snap); render(); }, ()=>{});
   subscribeTenant();
 })();

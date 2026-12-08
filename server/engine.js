@@ -29,7 +29,9 @@ const fdate = (ts) => F_D.format(new Date(ts));
 
 const PLAN_FEATS = { basico: ["autoReply"], pro: ["autoReply", "followup", "collect", "care", "ia"], empresarial: ["autoReply", "followup", "collect", "care", "ia", "sedes", "reports", "api"] };
 const STAGE_ORDER = { nuevo: 0, contactado: 1, interesado: 2, propuesta: 3, ganado: 4, perdido: 5 };
-const CH_LABEL = { web: "Chat web", email: "Correo", form: "Formulario", instagram: "Instagram", facebook: "Facebook" };
+// En WhatsApp los enlaces de Markdown se ven como texto: «texto (enlace)»
+const waTexto = (t) => String(t || "").replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, "$1: $2").replace(/\*\*([^*]+)\*\*/g, "*$1*");
+const CH_LABEL = { web: "Chat web", email: "Correo", form: "Formulario", instagram: "Instagram", facebook: "Facebook", whatsapp: "WhatsApp" };
 const TONES = { cercano: "cercano y amable", formal: "formal y profesional", entusiasta: "entusiasta y positivo" };
 
 /* ---------- festivos de Colombia y Ley 2300 ---------- */
@@ -268,7 +270,7 @@ async function avisarEquipo(ctx, l, motivo) {
   AVISOS.set(k, Date.now()); if (AVISOS.size > 20000) AVISOS.clear();
   const ult = [...(l.messages || [])].reverse().find((m) => m.from === "cliente");
   const T = { asesor: "Un cliente pide hablar con una persona", caso: "Un cliente reporta un problema", formulario: "Nueva solicitud por formulario", nuevo: "Nuevo interesado" }[motivo] || "Nuevo interesado";
-  const canal = { web: "chat de la página", form: "formulario", instagram: "Instagram", facebook: "Facebook", email: "correo", api: "API" }[l.channel] || l.channel || "";
+  const canal = { web: "chat de la página", form: "formulario", instagram: "Instagram", facebook: "Facebook", whatsapp: "WhatsApp", email: "correo", api: "API" }[l.channel] || l.channel || "";
   const app = (process.env.APP_ORIGIN || "").split(",")[0].trim() || "https://agente-ia.skynetgenesis.com";
   const txt = `${T} en ${ctx.config.company || "su empresa"}.\n\nNombre: ${l.name || "(sin nombre)"}\nCelular: ${l.phone || "—"}\nCorreo: ${l.email || "—"}\nCanal: ${canal}${l.interest ? "\nLe interesa: " + l.interest : ""}${ult ? "\nÚltimo mensaje: «" + String(ult.text).slice(0, 300) + "»" : ""}\n\nRespóndale desde la Bandeja de Agente-IA: ${app}\n\n(Puede apagar estos avisos en Ajustes comerciales.)`;
   for (const to of tos) { try { await ch.sendEmail(to, `${T} · ${ctx.config.company || "Agente-IA"}`, txt, { tid: ctx.tid }); } catch (e) { console.error("aviso equipo", e.message); } }
@@ -313,13 +315,18 @@ async function dispatchLead(tid, path, l, ctx0) {
       // Posventa (saludos, plan, encuestas): por correo cuando hay correo, porque el cliente quizá no vuelva al chat
       // y Meta no deja escribir por Messenger o Instagram después de 24 h del último mensaje del cliente
       const late = Date.now() - (l.lastInboundAt || 0) > 24 * 3600e3;
-      if (m.care && mailOk && (!["instagram", "facebook"].includes(l.channel) || late)) {
+      if (m.care && mailOk && (!["instagram", "facebook", "whatsapp"].includes(l.channel) || late)) {
         if (!(await ch.cupo("posventa", tid))) { m.d = "espera: cupo de correo"; continue; }
         await ch.sendEmail(l.email, `Un saludo de ${ctx.config.company}`, m.text + "\n\nSi no desea recibir más mensajes, responda este correo con la palabra BAJA.", { replyTo: resp, tid }); m.d = "ok: correo"; }
       // El cliente escribió por correo: la respuesta sale por correo (aunque haya empezado en el chat de la página)
-      else if (mailOk && l.lastVia === "email" && !["instagram", "facebook"].includes(l.lastVia)) { if (!(await ch.cupo("conversacion", tid))) { m.d = "espera: cupo de correo"; continue; } await ch.sendEmail(l.email, `Re: ${ctx.config.company}`, correoTexto(ctx, l, m.text), { replyTo: resp, tid }); m.d = "ok: correo"; }
+      else if (mailOk && l.lastVia === "email" && !["instagram", "facebook", "whatsapp"].includes(l.lastVia)) { if (!(await ch.cupo("conversacion", tid))) { m.d = "espera: cupo de correo"; continue; } await ch.sendEmail(l.email, `Re: ${ctx.config.company}`, correoTexto(ctx, l, m.text), { replyTo: resp, tid }); m.d = "ok: correo"; }
       // Chat de la página: si el cliente ya se fue (más de 30 min sin escribir) y dejó correo, el seguimiento le llega por correo
       else if (l.channel === "web" && !(mailOk && m.from === "auto" && Date.now() - (l.lastInboundAt || 0) > 30 * 60000)) m.d = "web";
+      else if (l.channel === "whatsapp") {
+        // Regla de Meta: por WhatsApp se responde con texto libre solo dentro de las 24 h siguientes al último mensaje del cliente.
+        // Después, el seguimiento sale por correo si lo dejó; si no, queda para el botón «Enviar por WhatsApp» del asesor.
+        if (late) { if (mailOk && (await ch.cupo("conversacion", tid))) { await ch.sendEmail(l.email, `Mensaje de ${ctx.config.company}`, correoTexto(ctx, l, m.text), { replyTo: resp, tid }); m.d = "ok: correo"; } else m.d = "sin canal activo"; }
+        else { if (!st("whatsapp") || !l.extKey) throw new Error("canal no activo"); await require("./whatsapp").enviar(ctx.sec, l.extKey.split(":").pop(), waTexto(m.text)); m.d = "ok"; } }
       else if (l.channel === "instagram" || l.channel === "facebook") {
         // Regla de Meta: por Messenger e Instagram solo se responde dentro de las 24 h siguientes al último mensaje del cliente.
         // Después, el seguimiento sale por correo si lo dejó; si no, queda para el botón «Enviar por WhatsApp» del asesor.
