@@ -27,7 +27,7 @@ const F_D = new Intl.DateTimeFormat("es-CO", { timeZone: "America/Bogota", day: 
 const fdt = (ts) => F_DT.format(new Date(ts));
 const fdate = (ts) => F_D.format(new Date(ts));
 
-const PLAN_FEATS = { basico: ["autoReply"], pro: ["autoReply", "followup", "collect", "care", "ia"], empresarial: ["autoReply", "followup", "collect", "care", "ia", "sedes", "reports", "api"] };
+const PLAN_FEATS = { whatsapp: ["autoReply", "followup"], basico: ["autoReply"], pro: ["autoReply", "followup", "collect", "care", "ia"], empresarial: ["autoReply", "followup", "collect", "care", "ia", "sedes", "reports", "api"] };
 const STAGE_ORDER = { nuevo: 0, contactado: 1, interesado: 2, propuesta: 3, ganado: 4, perdido: 5 };
 // En WhatsApp los enlaces de Markdown se ven como texto: «texto (enlace)»
 const waTexto = (t) => String(t || "").replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, "$1: $2").replace(/\*\*([^*]+)\*\*/g, "*$1*");

@@ -483,6 +483,8 @@ const CHANNELS = {
   database:{label:"Base de datos",cls:"csv"}, csv:{label:"Importado",cls:"csv"}, manual:{label:"Manual",cls:"manual"}
 };
 const PLANS = {
+  whatsapp:{label:"Solo WhatsApp", priceKey:"wa", maxConv:500, maxUsers:2, improvements:0, priority:"Normal",
+    channels:["whatsapp"], feats:["autoReply","board","csv","followup"]},
   basico:{label:"Básico", priceKey:"basic", maxConv:500, maxUsers:2, improvements:0, priority:"Normal",
     channels:["web","form"], feats:["autoReply","board","csv"]},
   pro:{label:"Profesional", priceKey:"pro", maxConv:2000, maxUsers:5, improvements:1, priority:"Normal",
@@ -490,7 +492,7 @@ const PLANS = {
   empresarial:{label:"Empresarial", priceKey:"biz", sedesIncl:1, maxConv:10000, maxUsers:50, improvements:2, priority:"Alta",
     channels:["web","form","whatsapp","instagram","facebook","fbleads","webhook"], feats:["autoReply","board","csv","followup","collect","care","ia","sedes","reports","api"]}
 };
-const PLAN_ORDER = ["basico","pro","empresarial"];
+const PLAN_ORDER = ["whatsapp","basico","pro","empresarial"];
 const FEAT_LABEL = {ia:"SofIA con inteligencia artificial (paquetes)", care:"Posventa y fidelización automática", collect:"Recordatorios de pago", followup:"Seguimiento automático", sedes:"Varias sedes", reports:"Informes mensuales", api:"Conexión con bases de datos y API"};
 const VIEW_FEAT = {seguimiento:"followup", cobros:"collect", informes:"reports", asesorweb:"ia"};
 const STAGES = [
@@ -526,7 +528,7 @@ const DEFAULT_CONFIG = {
     {hours:24, text:"{nombre}, le escribo de {empresa} para saber si le gustaría agendar una cita. Tenemos espacios esta semana."},
     {hours:72, text:"Hola {nombre}, no queremos dejar su consulta sin respuesta. Si aún le interesa {interes}, responda este mensaje y lo atendemos de inmediato."}
   ],
-  pricing:{basic:190000, pro:390000, biz:790000, sede:150000},
+  pricing:{wa:149000, basic:190000, pro:390000, biz:790000, sede:150000},
   aiRates:{inp:1, out:5, trm:3900}
 };
 
@@ -1445,7 +1447,7 @@ function waBox(){
   if(m.conectado) h+=`<p style="margin:0 0 8px"><b>Conectado:</b> ${esc(m.numero)}${m.nombre?" · "+esc(m.nombre):""}. SofIA responde los mensajes de WhatsApp.</p>`+(adm?`<div class="row"><button class="btn sm" data-wa="conectar">Cambiar de número</button><button class="btn sm ghost" data-wa="desconectar">Desconectar</button></div>`:"");
   else if(m.pendientes&&m.pendientes.length) h+=`<p style="margin:0 0 8px"><b>Elija el número de la empresa:</b></p><div class="row" style="flex-wrap:wrap">${m.pendientes.map(p=>`<button class="btn sm primary" data-wa="elegir|${esc(p.id)}">${esc(p.numero)}${p.nombre?" · "+esc(p.nombre):""}</button>`).join("")}</div>`;
   else if(!m.listo) h+=`<p style="margin:0">La conexión de WhatsApp se está habilitando con Meta. Le avisaremos por correo apenas esté lista; no tiene que hacer nada más.</p>`;
-  else if(!m.plan) h+=`<p style="margin:0">WhatsApp está en los planes Profesional y Empresarial, con la cuenta al día.</p>`;
+  else if(!m.plan) h+=`<p style="margin:0">WhatsApp está en los planes Solo WhatsApp, Profesional y Empresarial, con la cuenta al día.</p>`;
   else h+=adm?`<p style="margin:0 0 8px">Pulse el botón y siga los pasos de Meta. Tenga a la mano el número nuevo de la empresa para recibir el código.</p><button class="btn primary" data-wa="conectar">Conectar WhatsApp</button>`:`<p style="margin:0">El administrador de la empresa conecta WhatsApp desde aquí.</p>`;
   return h+`</div>`;
 }
@@ -1679,6 +1681,7 @@ function vPlans(){
   const p=platform().pricing, cur=tenant().plan, conv=convThisMonth(), r=platform().aiRates, u=S.usage;
   const usd=aiCostUSD(), per=u.calls?usd/u.calls:0;
   const list={
+    whatsapp:["SofIA responde el WhatsApp de la empresa con la API oficial de Meta","Su propio número (lo que Meta cobra por WhatsApp va a la tarjeta de la empresa)","Respuestas automáticas y seguimiento","Tablero de prospectos e importación CSV","Conversaciones ilimitadas","Usuarios ilimitados"],
     basico:["Chat para la página web","Formulario de contacto","Respuestas automáticas","Tablero de prospectos, clientes activos e importación CSV","Conversaciones ilimitadas","Usuarios ilimitados"],
     pro:["Todo lo del Básico","Respuestas y posventa por correo","Seguimiento automático por etapas","Clientes activos: posventa, cumpleaños, encuestas y casos de soporte","Módulo opcional: recordatorios de pago","Módulo opcional: SofIA con inteligencia artificial (paquetes desde $59.000)","Módulo opcional: Asesor con IA para su página web (usa los mismos paquetes)","Conversaciones ilimitadas","Usuarios ilimitados","Una mejora mensual incluida"],
     empresarial:["Todo lo del Profesional",`Varias sedes: 1 incluida y ${cop(p.sede||0)} al mes por cada sede adicional`,"Webhook y API para conectar sus sistemas (Zapier, Make o el programa de su empresa)","Informes mensuales","Conversaciones ilimitadas","Usuarios ilimitados","Dos mejoras mensuales y soporte prioritario"]
@@ -1703,6 +1706,7 @@ function vPlans(){
       ${prov?`<div class="grid g3" style="margin-top:8px"><label class="f">US$ por millón leídos<input type="number" id="ai-inp" value="${r.inp}" step="0.1" min="0"></label><label class="f">US$ por millón escritos<input type="number" id="ai-out" value="${r.out}" step="0.1" min="0"></label><label class="f">Dólar (COP)<input type="number" id="ai-trm" value="${r.trm}" step="10" min="0"></label></div>
       <div style="margin-top:8px"><button class="btn sm" data-act="saverates">Guardar tarifas</button></div><label class="toggle" style="margin-top:10px"><input type="checkbox" id="ai-switch" checked> Inteligencia artificial activada</label>`:""}</div>`}
     ${prov?`<div class="panel"><h2>Precios de venta</h2><div class="fields">
+      <label class="f">Solo WhatsApp (mes)<input type="number" id="pr-wa" value="${p.wa||149000}" step="10000" min="0"></label>
       <label class="f">Básico (mes)<input type="number" id="pr-basic" value="${p.basic}" step="10000" min="0"></label>
       <label class="f">Profesional (mes)<input type="number" id="pr-pro" value="${p.pro}" step="10000" min="0"></label>
       <label class="f">Empresarial (mes)<input type="number" id="pr-biz" value="${p.biz}" step="10000" min="0"></label>
@@ -2924,7 +2928,7 @@ document.addEventListener("click", async e=>{
       writeUser(u); S.editUser=null; toast(e2.id?"Usuario actualizado":"Usuario creado"); break; }
     case "dellogo": writeLogo(""); toast("Logo quitado"); break;
     case "saverates": { if(!isProv()) return; const g=id=>Number($("#ai-"+id).value)||0; S.platform={...platform(), aiRates:{inp:g("inp"),out:g("out"),trm:g("trm")}}; render(); writeDoc("platform/settings", S.platform, "Tarifas guardadas"); break; }
-    case "saveprice": { if(!isProv()) return; const g=id=>Number($("#pr-"+id).value)||0; S.platform={...platform(), pricing:{basic:g("basic"),pro:g("pro"),biz:g("biz"),sede:g("sede")}}; render(); writeDoc("platform/settings", S.platform, "Precios guardados"); break; }
+    case "saveprice": { if(!isProv()) return; const g=id=>Number($("#pr-"+id).value)||0; S.platform={...platform(), pricing:{wa:g("wa")||149000,basic:g("basic"),pro:g("pro"),biz:g("biz"),sede:g("sede")}}; render(); writeDoc("platform/settings", S.platform, "Precios guardados"); break; }
     case "newtenant": S.newTenant=true; S.fresh=true; render(); break;
     case "canceltenant": S.newTenant=false; render(); break;
     case "createtenant": { if(!isProv()) return; const name=$("#nt-name").value.trim(); if(!name){ toast("Escriba el nombre de la empresa."); return; }

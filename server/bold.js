@@ -11,7 +11,7 @@ const APP = "agente-ia";
 const UA = "SkyNetGenesis-AgenteIA/1.0"; // SiteGround rechaza llamadas de servidor sin User-Agent
 const FIRMA = () => process.env.BOLD_FIRMA || "https://skynetgenesis.com/bold-firma.php";
 const VERIF = () => process.env.BOLD_VERIFICAR || "https://skynetgenesis.com/bold-verificar.php";
-const PLAN_ID = { basico: "basico", pro: "pro", empresarial: "empresarial" };
+const PLAN_ID = { whatsapp: "whatsapp", basico: "basico", pro: "pro", empresarial: "empresarial" };
 const PLAN_SEDES = { empresarial: 1 };
 
 // Normaliza la respuesta del verificador (acepta {orden}, {order}, {data} o la orden plana)
