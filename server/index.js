@@ -154,7 +154,7 @@ app.get("/api/mis-datos", async (req, res) => {
   const filas = [["Nombre", "Celular", "Correo", "Canal", "Interés", "Etapa", "Valor", "Creado", "Última actividad", "Archivado", "Mensajes"]];
   for (const [col, arch] of [["leads", "No"], ["archive", "Sí"]]) for (const x of await db.listCol(`tenants/${u.tid}/${col}`)) { const l = x.data || {};
     filas.push([l.name, l.phone, l.email, l.channel, l.interest, l.stage, l.value || "", f(l.createdAt), f(l.updatedAt), arch, (l.messages || []).length]); }
-  const txt = "\ufeff" + filas.map((r) => r.map(q).join(";")).join("\r\n") + "\r\n\r\n" + q("Generado con Agente-IA de SkyNet Genesis · contacto@skynetgenesis.com · WhatsApp 304 437 5758") + "\r\n";
+  const txt = "\ufeff" + filas.map((r) => r.map(q).join(";")).join("\r\n") + "\r\n\r\n" + q("Generado con Agente-IA de SkyNet Genesis · soporte@skynetgenesis.com · WhatsApp 304 437 5758") + "\r\n";
   res.setHeader("Content-Type", "text/csv; charset=utf-8"); res.setHeader("Content-Disposition", 'attachment; filename="agente-ia-mis-datos.csv"'); res.send(txt);
 });
 app.post("/api/auth/password", async (req, res) => {
@@ -315,7 +315,7 @@ app.get("/api/archivo/:tid", async (req, res) => {
   const rows = tipo === "archive"
     ? [["nombre", "telefono", "correo", "canal", "interes", "etapa", "valor", "creado", "ultima_actividad", "archivado"], ...list.map((l) => [l.name, l.phone, l.email, l.channel, l.interest, l.stage, l.value, f(l.createdAt), f(l.updatedAt), f(l.archivedAt)])]
     : [["numero", "cliente", "concepto", "valor", "pagado", "vence", "archivado"], ...list.map((i) => [i.number, i.client, i.concept, i.amount, (i.payments || []).reduce((s, p) => s + (Number(p.amount) || 0), 0), f(i.dueAt), f(i.archivedAt)])];
-  res.json({ n: list.length, csv: "\ufeff" + rows.map((r) => r.map(q).join(",")).join("\n") + "\n\n\"Generado con Agente-IA de SkyNet Genesis · contacto@skynetgenesis.com · WhatsApp 304 437 5758\"\n" });
+  res.json({ n: list.length, csv: "\ufeff" + rows.map((r) => r.map(q).join(",")).join("\n") + "\n\n\"Generado con Agente-IA de SkyNet Genesis · soporte@skynetgenesis.com · WhatsApp 304 437 5758\"\n" });
 });
 // Documentos (la app los usa igual que en la versión de prueba)
 app.use("/api", docs.router());

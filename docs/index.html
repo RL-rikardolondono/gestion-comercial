@@ -590,7 +590,7 @@ function me(){
 const isProv = () => me().role==="proveedor";
 function tenant(){ return S.tenants.get(S.tid) || {id:S.tid, name:S.config.company, plan:"pro", status:"activo"}; }
 /* Regla de cobro de SkyNet Genesis: "Pagado hasta" a fin de mes; del día 1 al 4 la mensualidad está disponible; desde el día 5 aviso rojo con cuenta regresiva (5 a 1 días) y el día 10 se cierra; prueba gratis de 15 días sin renovación; solo Bold, mes a mes; primer pago: resto del mes gratis. El servidor aplica el cierre. */
-const SG_WA="https://wa.me/573044375758", SG_MAIL="contacto@skynetgenesis.com", SG_TEL="304 437 5758";
+const SG_WA="https://wa.me/573044375758", SG_MAIL="soporte@skynetgenesis.com", SG_TEL="304 437 5758";
 const SG_LOGO=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" aria-hidden="true"><rect x="4" y="4" width="192" height="192" rx="46" fill="#1E3A4C"/><g stroke="#FFFFFF" stroke-linecap="round"><polygon points="100,42 150.2,71 150.2,129 100,158 49.8,129 49.8,71" fill="none" stroke-opacity=".35" stroke-width="4"/><path d="M100 100L100 42M100 100L150.2 71M100 100L150.2 129M100 100L100 158M100 100L49.8 129M100 100L49.8 71" stroke-width="6"/></g><g fill="#FFFFFF"><circle cx="150.2" cy="71" r="10"/><circle cx="150.2" cy="129" r="10"/><circle cx="100" cy="158" r="10"/><circle cx="49.8" cy="129" r="10"/><circle cx="49.8" cy="71" r="10"/></g><circle cx="100" cy="42" r="13" fill="#E0A21A"/><circle cx="100" cy="100" r="20" fill="#E0A21A"/></svg>`;
 const sgBrand = () => `<a class="sg-brand" href="https://skynetgenesis.com" target="_blank" rel="noopener" style="text-decoration:none">${SG_LOGO}<span>Un producto de<br><b><span class="s">SKYNET</span> <span class="g">GENESIS</span></b></span></a>`;
 function hoyBog(){ return new Intl.DateTimeFormat("en-CA",{timeZone:"America/Bogota"}).format(new Date()); }
@@ -1569,7 +1569,7 @@ function reportCSV(m){
   return "﻿"+rows.map(x=>x.map(q).join(";")).join("\n");
 }
 async function saveFile(filename, text){
-  if(/\.csv$/.test(filename)) text = String(text).replace(/\s*$/,"") + "\n\n\"Generado con Agente-IA de SkyNet Genesis · contacto@skynetgenesis.com · WhatsApp 304 437 5758\"\n";
+  if(/\.csv$/.test(filename)) text = String(text).replace(/\s*$/,"") + "\n\n\"Generado con Agente-IA de SkyNet Genesis · soporte@skynetgenesis.com · WhatsApp 304 437 5758\"\n";
   if(S.downloads){ try{ await S.downloads.save({filename, data:new Blob([text],{type:"text/csv"})}); }catch(err){ if(err&&err.code!=="cancelled"&&err.code!=="declined") toast("No se pudo descargar el archivo."); } }
   else { try{ await navigator.clipboard.writeText(text); toast("Copiado al portapapeles"); }catch{ toast("La descarga no está disponible en esta vista."); } }
 }
@@ -2345,7 +2345,7 @@ function reciboPDF(r){
 function docFooter(doc){
   const h=doc.internal.pageSize.getHeight(); doc.setDrawColor(220,229,238); doc.line(20,h-16,196,h-16);
   doc.setFont("helvetica","normal"); doc.setFontSize(8.5); doc.setTextColor(93,107,120);
-  doc.text("Documento generado con Agente-IA de SkyNet Genesis · contacto@skynetgenesis.com · WhatsApp 304 437 5758", 108, h-11, {align:"center"});
+  doc.text("Documento generado con Agente-IA de SkyNet Genesis · soporte@skynetgenesis.com · WhatsApp 304 437 5758", 108, h-11, {align:"center"});
   doc.setTextColor(28,43,57);
 }
 async function savePDF(doc, filename){ const blob=doc.output("blob"); if(S.downloads){ try{ await S.downloads.save({filename, data:blob}); }catch(err){ if(err&&err.code!=="cancelled"&&err.code!=="declined") toast("No se pudo descargar el PDF."); } } else toast("La descarga no está disponible en esta vista."); }

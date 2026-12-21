@@ -153,7 +153,7 @@ button{margin-top:16px;width:100%;padding:12px;border:0;border-radius:8px;backgr
 <form id="f"><label>Nombre completo<input name="name" required></label><label>Celular<input name="phone" inputmode="tel"></label><label>Correo<input name="email" type="email"></label>
 <label>¿Qué le interesa?<input name="interest"></label><label>Mensaje<textarea name="msg" rows="3"></textarea></label>
 ${priv.on !== false ? `<label class="chk"><input type="checkbox" name="consent" required> Autorizo el tratamiento de mis datos personales según la política de ${esc(company)} (Ley 1581 de 2012).${priv.url ? ` <a href="${esc(priv.url)}" target="_blank">Ver política</a>` : ""}</label>` : ""}
-<button>Enviar</button><p id="m" role="status"></p></form></div><p style="text-align:center;font-size:12px;color:#5D6B78;margin-top:14px">Con tecnología de <b>SkyNet Genesis</b> · contacto@skynetgenesis.com</p></main>
+<button>Enviar</button><p id="m" role="status"></p></form></div><p style="text-align:center;font-size:12px;color:#5D6B78;margin-top:14px">Con tecnología de <b>SkyNet Genesis</b> · soporte@skynetgenesis.com</p></main>
 <script>document.getElementById("f").onsubmit=async e=>{e.preventDefault();const f=e.target,m=document.getElementById("m"),b=f.querySelector("button");b.disabled=true;
 const d=Object.fromEntries(new FormData(f));d.consent=!!f.consent?.checked;try{const r=await fetch("/api/public/${tid}/form",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(d)});const j=await r.json();
 if(r.ok){f.innerHTML='<p class="ok">'+j.thanks+'</p>'}else{m.className="err";m.textContent=j.error;b.disabled=false}}catch{m.className="err";m.textContent="No se pudo enviar. Intente de nuevo.";b.disabled=false}}</script></body></html>`;

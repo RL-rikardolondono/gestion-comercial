@@ -147,7 +147,7 @@ const safeId = (s) => String(s).replace(/[^A-Za-z0-9_-]/g, "").slice(0, 80) || "
 // Un pago que no cuadra no se aplica solo: queda para que el Superadministrador lo revise (nunca se pierde)
 async function revisar(o, motivo) {
   await db.setDoc("boldrevisar/" + safeId(o.pago_id || Date.now()), { ...o, motivo, at: Date.now(), estado: "pendiente" });
-  const to = process.env.NOTIFY_EMAIL || "contacto@skynetgenesis.com";
+  const to = process.env.NOTIFY_EMAIL || "soporte@skynetgenesis.com";
   if (to) { try { await require("./channels").sendEmail(to, "Agente-IA · pago de Bold para revisar", `Llegó un pago de Bold que no se pudo aplicar solo (${motivo}).\nEmpresa: ${o.empresa || "—"} · Plan: ${o.plan || "—"} · Valor: $${(Number(o.valor) || 0).toLocaleString("es-CO")} · Pago: ${o.pago_id || "—"}\nRevíselo en Agente-IA › Mensualidades.`, { sistema: true }); } catch {} }
 }
 
