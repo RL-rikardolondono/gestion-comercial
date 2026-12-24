@@ -101,7 +101,9 @@ En Render › Environment ponga `DEMO_PASSWORD` (una contraseña) y reinicie: se
 
 ## Messenger, Instagram y anuncios de Meta (opcional)
 
-Agente-IA **no usa WhatsApp** (directiva de SkyNet Genesis: sin mensajes automáticos por WhatsApp ni SMS). WhatsApp solo aparece como botón de soporte de SkyNet Genesis. Los clientes de cada empresa escriben por el chat de la página, el formulario, el correo, Messenger o Instagram, y la posventa sale por correo.
+Desde el 8 dic 2026 Agente-IA **sí atiende WhatsApp** con la API oficial de Meta (server/whatsapp.js): cada empresa conecta su propio número con «Conectar WhatsApp» (registro insertado de Meta) y paga a Meta con su tarjeta. Pasadas 24 h del último mensaje del cliente, Meta no deja escribir texto libre: el seguimiento sale por correo o queda para el botón «Enviar por WhatsApp».
+
+Para habilitar WhatsApp: en la app de Meta agregar el producto WhatsApp; en «Inicio de sesión con Facebook para empresas» crear una configuración de «Registro insertado de WhatsApp» y poner su número en Render como `META_WA_CONFIG_ID`; agregar la dirección de regreso `https://<servidor>/wa/volver`; en Webhooks de WhatsApp poner `https://<servidor>/webhooks/meta` y suscribir el campo `messages`.
 
 1. En developers.facebook.com crear la app de Meta (tipo Empresa) con Messenger e Instagram.
 2. Webhook: `https://<servidor>/webhooks/meta` con el `META_VERIFY_TOKEN` de Render. Suscribirse a `messages` y `leadgen`.
