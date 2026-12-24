@@ -1,7 +1,7 @@
-// Módulo de pago «Laura con inteligencia artificial» (Market de Agente-IA).
+// Módulo de pago «SofIA con inteligencia artificial» (Market de Agente-IA).
 // Directiva de SkyNet Genesis: la IA se cobra aparte de la mensualidad, por paquetes prepagados con Bold,
 // y el servidor pone topes para que NUNCA se pierda dinero:
-//   1) Cada respuesta con IA gasta 1 crédito del paquete; sin créditos, Laura sigue respondiendo por reglas (gratis).
+//   1) Cada respuesta con IA gasta 1 crédito del paquete; sin créditos, SofIA sigue respondiendo por reglas (gratis).
 //   2) La IA solo se usa cuando las reglas no saben responder (lo demás lo resuelven las reglas sin costo).
 //   3) Tope de gasto por empresa: lo que cuesta su IA no puede pasar del 45 % de lo que pagó por sus paquetes.
 //   4) Tope de gasto mensual de toda la plataforma (AI_TOPE_USD_MES).
@@ -108,8 +108,8 @@ async function avisar(tid, ia) {
   const ch = require("./channels"); const t = await db.getDoc("tenants/" + tid); if (!t.exists || !ch.mailOn()) return;
   const admins = (await db.listCol(`tenants/${tid}/users`)).map((x) => x.data).filter((u) => u.role === "admin" && u.active !== false && u.email);
   const txt = tipo === "0"
-    ? `Hola, ${t.data.name}. Se acabaron las respuestas con inteligencia artificial de su paquete. Laura sigue atendiendo a sus clientes con las respuestas automáticas de siempre (sin costo). Si quiere que vuelva a responder con IA, compre otro paquete en Agente-IA › Plan y consumo.`
-    : `Hola, ${t.data.name}. A su paquete de inteligencia artificial le quedan ${left} respuestas (vence el ${ia.until}). Cuando se acaben, Laura sigue respondiendo con las respuestas automáticas. Puede comprar otro paquete en Agente-IA › Plan y consumo.`;
+    ? `Hola, ${t.data.name}. Se acabaron las respuestas con inteligencia artificial de su paquete. SofIA sigue atendiendo a sus clientes con las respuestas automáticas de siempre (sin costo). Si quiere que vuelva a responder con IA, compre otro paquete en Agente-IA › Plan y consumo.`
+    : `Hola, ${t.data.name}. A su paquete de inteligencia artificial le quedan ${left} respuestas (vence el ${ia.until}). Cuando se acaben, SofIA sigue respondiendo con las respuestas automáticas. Puede comprar otro paquete en Agente-IA › Plan y consumo.`;
   for (const a of admins) { try { await ch.sendEmail(a.email, tipo === "0" ? "Agente-IA · se acabaron las respuestas con IA" : "Agente-IA · quedan pocas respuestas con IA", txt, { sistema: true }); } catch {} }
 }
 module.exports = { gastoInternas, topeInternas, avisar, PACKS, DIAS, PLANES_CON_IA, on, estado, puedeComprar, reservar, devolver, anotar, sumarPaquete, gastoPlataforma, topeMes, usdDe };

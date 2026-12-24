@@ -98,7 +98,7 @@
           f0.innerHTML = '<div style="font-family:\'Barlow Condensed\',sans-serif;font-size:28px;font-weight:700;color:#0B508B">¡Listo! Revise su correo</div>' +
             '<p style="margin:0">Le enviamos a <b>' + String(x.j.correo || d.correo).replace(/[<>&"]/g, "") + '</b> un enlace para crear su contraseña (vale por 24 horas). Si no lo ve, revise la carpeta de correo no deseado.</p>' +
             (x.j.correoOk === false ? '<p style="margin:0;color:#B93A27">El correo no salió en este momento. Use «¿Olvidó su contraseña?» con su correo en unos minutos, o escríbanos por WhatsApp (304 437 5758).</p>' : '') +
-            '<p style="margin:0;color:#5D6B78;font-size:14px">Su prueba gratis de 15 días ya empezó. Al ingresar, complete la base de conocimiento: con eso Laura empieza a responderles a sus clientes.</p>' +
+            '<p style="margin:0;color:#5D6B78;font-size:14px">Su prueba gratis de 15 días ya empezó. Al ingresar, complete la base de conocimiento: con eso SofIA empieza a responderles a sus clientes.</p>' +
             '<a href="#" id="gc-back3" style="font-size:14px;color:#0B508B;font-weight:600">Ir al ingreso</a>';
           document.getElementById("gc-back3").onclick = function (ev) { ev.preventDefault(); location.hash = ""; location.reload(); };
         }).catch(function () { bt.disabled = false; m.style.color = "#B93A27"; m.textContent = "No hay conexión con el servidor. Intente de nuevo."; });

@@ -39,7 +39,7 @@ services:
         value: "SofIA · Agente-IA <sofia@skynetgenesis.com>"   # remitente verificado en Brevo (30 oct 2026)
       - key: DEMO_PASSWORD      # opcional: crea la cuenta demo@skynetgenesis.com con una empresa de ejemplo
         sync: false
-      - key: AI_ENABLED          # IA solo para empresas que compran paquetes en el Market (sin paquete, Laura responde por reglas)
+      - key: AI_ENABLED          # IA solo para empresas que compran paquetes en el Market (sin paquete, SofIA responde por reglas)
         value: "true"
       - key: ANTHROPIC_API_KEY   # llave de API propia de Agente-IA (organización de API de SkyNet Genesis)
         sync: false

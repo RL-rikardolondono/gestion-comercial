@@ -129,7 +129,7 @@ async function guardedWrite(u, path, data) {
     if (ob) { data.optOut = ob; data.followPaused = true; data.messages = data.messages.filter((m) => !(m.from === "auto" && m.at > ob + 5 && !/No le enviaremos más/.test(m.text || ""))); }
     const lastIn = [...data.messages].reverse().find((m) => m.from === "cliente");
     if (lastIn && lastIn.at > (data.lastInboundAt || 0)) { data.lastInboundAt = lastIn.at; const lastAny = data.messages[data.messages.length - 1]; if (lastAny.from === "cliente") data.awaiting = "empresa"; }
-    // Posventa: una copia vieja tampoco borra los saludos ya enviados (no se repiten) ni los casos abiertos por Laura
+    // Posventa: una copia vieja tampoco borra los saludos ya enviados (no se repiten) ni los casos abiertos por SofIA
     const o = prev.data;
     if (o.careLog) data.careLog = { ...o.careLog, ...(data.careLog || {}) };
     if (o.careDay && String(o.careDay) > String(data.careDay || "")) data.careDay = o.careDay;

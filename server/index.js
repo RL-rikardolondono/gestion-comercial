@@ -344,9 +344,9 @@ app.get("/api/ia/estado", async (req, res) => {
   const t = await db.getDoc("tenants/" + u.tid);
   res.json({ ...base, empresa: IA.estado(t.exists ? t.data : null), puede: IA.puedeComprar(t.exists ? t.data : null) || "" });
 });
-// IA libre desde la app: solo el Superadministrador (las empresas usan la IA únicamente con sus paquetes, en las respuestas de Laura)
+// IA libre desde la app: solo el Superadministrador (las empresas usan la IA únicamente con sus paquetes, en las respuestas de SofIA)
 app.post("/api/ai", async (req, res) => {
-  if (!req.user.staff) return res.status(403).json({ error: "La inteligencia artificial de Laura se compra por paquetes en Plan y consumo.", code: "sampling_disabled" });
+  if (!req.user.staff) return res.status(403).json({ error: "La inteligencia artificial de SofIA se compra por paquetes en Plan y consumo.", code: "sampling_disabled" });
   if (process.env.AI_ENABLED === "false" || !process.env.ANTHROPIC_API_KEY) return res.status(503).json({ error: "La inteligencia artificial está desactivada.", code: "sampling_disabled" });
   const { input, json, tier } = req.body || {};
   try {

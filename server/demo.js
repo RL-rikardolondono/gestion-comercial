@@ -56,7 +56,7 @@ function datos(now) {
 }
 
 const CONFIG = {
-  company: "Academia Demo", assistant: "Laura", autoReply: true, tone: "cercano",
+  company: "Academia Demo", assistant: "SofIA", autoReply: true, tone: "cercano",
   services: "Técnico en enfermería: $1.830.000\nAuxiliar administrativo: $1.650.000\nCurso de primeros auxilios (40 horas): $250.000\nCurso de sistemas: $650.000\nInscripción: $80.000",
   hours: "Lunes a viernes de 8:00 a. m. a 6:00 p. m. y sábados de 8:00 a. m. a 1:00 p. m.",
   faqs: [{ q: "¿Cuánto cuesta el técnico en enfermería?", a: "El técnico en enfermería vale $1.830.000 y la inscripción $80.000. Se puede pagar por cuotas." },
