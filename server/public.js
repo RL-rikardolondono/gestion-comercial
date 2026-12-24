@@ -51,9 +51,10 @@ function router() {
     res.sendStatus(200); // Meta exige respuesta rápida; se procesa después
     engine.markDirty();
     const body = req.body || {};
+    // WhatsApp (API oficial en la nube): cada empresa con su propio número
+    if (body.object === "whatsapp_business_account") { try { await require("./whatsapp").entrantes(body, { engine, tenantOk }); } catch (e) { console.error("webhook wa", e.message); } return; }
     try {
       for (const entry of body.entry || []) {
-        // WhatsApp no se recibe: Agente-IA no usa WhatsApp (directiva de SkyNet Genesis). Solo anuncios de Meta, Messenger e Instagram.
         for (const c of entry.changes || []) {
           const v = c.value || {};
           if (c.field === "leadgen") {

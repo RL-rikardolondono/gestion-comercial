@@ -26,7 +26,7 @@ const ok = (c, msg) => { console.log((c ? "✔ " : "✘ ") + msg); if (!c) proce
   await call(P, "PUT", "/api/doc", { path: "tenants/t1/config/main", data: { company: "Clínica Uno", faqs: [{ q: "¿Cuánto cuesta la consulta?", a: "La consulta cuesta $80.000." }], autoReply: true, steps: [{ hours: 0, text: "Hola {nombre}, ¿pudo revisar?" }], autoFollow: true, biz: { assign: "rr", agendaOn: true, services: ["Consulta"] } } });
   await call(P, "PUT", "/api/doc", { path: "tenants/t1/config/connections", data: { web: { status: "activo", data: { greeting: "Hola" } }, facebook: { status: "activo", data: {} } } });
   ok((await call(P, "POST", "/api/secrets", { tid: "t1", values: { page_id: "PAGE123", page_token: "fake" } })).b.has?.includes("page_token"), "credenciales cifradas guardadas");
-  ok(!((await call(P, "POST", "/api/secrets", { tid: "t1", values: { wa_token: "x" } })).b.has || []).includes("wa_token"), "no se aceptan credenciales de WhatsApp (Agente-IA no usa WhatsApp)");
+  ok(!((await call(P, "POST", "/api/secrets", { tid: "t1", values: { wa_token: "x" } })).b.has || []).includes("wa_token"), "las credenciales de WhatsApp no se pegan a mano (solo con «Conectar WhatsApp» de Meta)");
   const U = await call(P, "POST", "/api/auth/users", { tid: "t1", id: "u-adm", name: "Admin Uno", email: "admin@uno.co", password: "Admin12345", role: "admin" }); ok(U.s === 200, "usuario administrador creado");
   await call(P, "POST", "/api/auth/users", { tid: "t1", id: "u-ase", name: "Asesor Uno", email: "asesor@uno.co", password: "Asesor12345", role: "asesor" });
   const A = (await call(null, "POST", "/api/auth/login", { email: "admin@uno.co", password: "Admin12345" })).b.token; ok(!!A, "ingreso del administrador");

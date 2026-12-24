@@ -8,8 +8,8 @@
 const db = require("./db");
 const cobro = require("./cobro");
 const mant = require("./mantenimiento");
-const LABEL = { basico: "Básico", pro: "Profesional", empresarial: "Empresarial" };
-const ORDEN = { basico: 1, pro: 2, empresarial: 3 };
+const LABEL = { whatsapp: "Solo WhatsApp", basico: "Básico", pro: "Profesional", empresarial: "Empresarial" };
+const ORDEN = { whatsapp: 0, basico: 1, pro: 2, empresarial: 3 };
 const DAY = 864e5;
 
 const diasEntre = (a, b) => Math.max(0, Math.round((Date.parse(b + "T12:00:00Z") - Date.parse(a + "T12:00:00Z")) / DAY));

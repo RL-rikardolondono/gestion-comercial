@@ -3,8 +3,8 @@
 const db = require("./db");
 const cobro = require("./cobro");
 const DAY = 864e5, TZ = -5;
-const PRICE = { basic: 190000, pro: 390000, biz: 790000, sede: 150000 };
-const PLAN = { basico: { k: "basic", label: "Básico", sedes: 0 }, pro: { k: "pro", label: "Profesional", sedes: 0 }, empresarial: { k: "biz", label: "Empresarial", sedes: 1 } };
+const PRICE = { wa: 149000, basic: 190000, pro: 390000, biz: 790000, sede: 150000 };
+const PLAN = { whatsapp: { k: "wa", label: "Solo WhatsApp", sedes: 0 }, basico: { k: "basic", label: "Básico", sedes: 0 }, pro: { k: "pro", label: "Profesional", sedes: 0 }, empresarial: { k: "biz", label: "Empresarial", sedes: 1 } };
 const local = (ts) => { const d = new Date(ts + TZ * 3600e3); return { y: d.getUTCFullYear(), m: d.getUTCMonth(), d: d.getUTCDate() }; };
 const monthKey = (ts) => { const l = local(ts); return `${l.y}-${String(l.m + 1).padStart(2, "0")}`; };
 const paidOf = (i) => (i.payments || []).reduce((s, p) => s + (Number(p.amount) || 0), 0);
@@ -45,14 +45,14 @@ async function genMonth(now = Date.now(), force = false) {
 
 /* ---------- pago aprobado por Bold (lo confirma el sistema central de SkyNet Genesis) ---------- */
 // plan: agente-ia:<basico|pro|empresarial> o agente-ia:paq_empresarial_sede-xN (sedes adicionales); siempre 1 mes.
-const PLAN_KEY = { basico: "basic", pro: "pro", empresarial: "biz" };
+const PLAN_KEY = { whatsapp: "wa", basico: "basic", pro: "pro", empresarial: "biz" };
 function parsePlan(plan) {
   const m = String(plan || "").match(/^agente-ia:(.+)$/); if (!m) return null;
   if (m[1] === "prueba") return { prueba: true };
   if (require("./ia").PACKS[m[1]]) return { ia: m[1] }; // paquete de inteligencia artificial (Market)
   if (PLAN_KEY[m[1]]) return { plan: m[1], sedes: 0 };
   const dq = m[1].match(/^paq_dif-x(\d{1,4})$/); if (dq) return { dif: Number(dq[1]) }; // diferencia por subir de plan
-  const pq = m[1].match(/^paq_(basico|pro|empresarial)(?:_sede-x(\d{1,3}))?$/); if (!pq) return null;
+  const pq = m[1].match(/^paq_(whatsapp|basico|pro|empresarial)(?:_sede-x(\d{1,3}))?$/); if (!pq) return null;
   return { plan: pq[1], sedes: Number(pq[2] || 0) };
 }
 // Lo que vale un mes para esta empresa (con sus sedes adicionales)
