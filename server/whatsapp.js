@@ -152,8 +152,9 @@ function apiRoutes(app) {
     try {
       const n = await g(`${pid}?fields=display_phone_number,verified_name`, token);
       num = { id: pid, waba, numero: n.display_phone_number || "", nombre: n.verified_name || "" };
-      await g(`${waba}/subscribed_apps`, token, "POST");
     } catch (e) { return res.status(502).json({ error: "Meta no aceptó el token: " + e.message }); }
+    // La suscripción a los mensajes ya puede estar hecha en Meta (interruptor «Suscribir webhooks»); si falla, se sigue
+    await g(`${waba}/subscribed_apps`, token, "POST").catch((e) => console.error("wa manual subscribed_apps", e.message));
     await db.setSecret(tid, "wa_phone_id", pid); await db.setSecret(tid, "wa_token", token); await db.setSecret(tid, "wa_waba", waba);
     await db.setSecret(tid, "wa_numero", num.numero); await db.setSecret(tid, "wa_nombre", num.nombre); await db.setSecret(tid, "wa_pend", null);
     await activar(tid, num);
