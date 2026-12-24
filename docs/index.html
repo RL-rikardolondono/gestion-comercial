@@ -492,7 +492,7 @@ const PLANS = {
     channels:["web","form","instagram","facebook","fbleads","webhook"], feats:["autoReply","board","csv","followup","collect","care","ia","sedes","reports","api"]}
 };
 const PLAN_ORDER = ["basico","pro","empresarial"];
-const FEAT_LABEL = {ia:"SofIA con inteligencia artificial (paquetes)", care:"Posventa y fidelización automática", collect:"Recordatorios de pago", followup:"Seguimiento automático", sedes:"Varias sedes", reports:"Informes mensuales", api:"Conexión con bases de datos y API"};
+const FEAT_LABEL = {ia:"Laura con inteligencia artificial (paquetes)", care:"Posventa y fidelización automática", collect:"Recordatorios de pago", followup:"Seguimiento automático", sedes:"Varias sedes", reports:"Informes mensuales", api:"Conexión con bases de datos y API"};
 const VIEW_FEAT = {seguimiento:"followup", cobros:"collect", informes:"reports", asesorweb:"ia"};
 const STAGES = [
   {id:"nuevo",label:"Nuevo"},{id:"contactado",label:"Contactado"},{id:"interesado",label:"Interesado"},
@@ -519,7 +519,7 @@ const ROLES = {
 };
 const BOOT_ADMIN = {id:"_admin", name:"Superadministrador", email:"superadmin.agente@skynetgenesis.com", role:"proveedor", active:true};
 const DEFAULT_CONFIG = {
-  company:"Su empresa", sector:"", city:"", hours:"", phone:"", assistant:"SofIA",
+  company:"Su empresa", sector:"", city:"", hours:"", phone:"", assistant:"Laura",
   tone:"cercano", services:"", extra:"", faqs:[], autoReply:true, autoFollow:true, aiFollow:false,
   formWelcome:"Hola {nombre}, gracias por escribirnos a {empresa}. Recibimos su solicitud sobre {interes} y en breve le compartimos la información. ¿Prefiere que lo contactemos por llamada o por correo?",
   steps:[
@@ -615,7 +615,7 @@ const fechaPago = f => new Date(f+"T12:00:00").toLocaleDateString("es-CO",{day:"
 function avisoPagoGC(ep){ // prueba: información; mensualidad: disponible (días 1 a 4) y aviso rojo con cuenta regresiva (días 5 a 9)
   const rojo = ep.k!=="prueba" && ep.aviso;
   const txt = ep.k==="prueba" ? `<b>Está en la prueba gratis de Agente-IA${ep.dias===1?": hoy es el último día":`: le quedan ${ep.dias} ${(ep.dias)===1?"día":"días"}`}.</b> Termina el ${fechaPago(ep.hasta)}. Si paga ahora no pierde ningún día: la primera mensualidad empieza a contar al terminar la prueba.`
-    : rojo ? `<b style="font-size:16px">⚠ ${ep.quedan===1?"Mañana":`En ${ep.quedan} ${(ep.quedan)===1?"día":"días"}`} se cierra el acceso a Agente-IA.</b><br>La mensualidad sigue sin pagar. Si no se paga antes del ${fechaPago(ep.cierre)}, ese día se cierra el acceso y SofIA deja de responderles a sus clientes. Sus datos no se pierden.`
+    : rojo ? `<b style="font-size:16px">⚠ ${ep.quedan===1?"Mañana":`En ${ep.quedan} ${(ep.quedan)===1?"día":"días"}`} se cierra el acceso a Agente-IA.</b><br>La mensualidad sigue sin pagar. Si no se paga antes del ${fechaPago(ep.cierre)}, ese día se cierra el acceso y Laura deja de responderles a sus clientes. Sus datos no se pierden.`
     : `<b>Su mensualidad de este mes ya está disponible.</b> Puede pagarla hasta el ${fechaPago(addDISO(ep.hasta,4))}. Desde el ${fechaPago(addDISO(ep.hasta,5))} verá un aviso y el ${fechaPago(ep.cierre)} se cierra el acceso si no se ha pagado.`;
   const sty = rojo ? "background:var(--bad-soft);color:var(--bad);border:2px solid var(--bad)" : "background:var(--accent-soft);color:var(--ink);border:1px solid var(--line)";
   const corto = ep.k==="prueba" && ep.dias>3; // en la prueba, el recuadro de pago completo solo en los 3 últimos días
@@ -654,7 +654,7 @@ function nextFollow(l){
   return {step:i, at:l.lastOutboundAt + (Number(steps[i].hours)||0)*3600e3};
 }
 const isDue = l => { const n=nextFollow(l); return n && n.at<=now(); };
-/* WhatsApp de un clic: el mensaje que SofIA no pudo entregar (el cliente solo dejó celular o se fue del chat)
+/* WhatsApp de un clic: el mensaje que Laura no pudo entregar (el cliente solo dejó celular o se fue del chat)
    lo envía el asesor desde su propio WhatsApp, ya escrito; no hay conexión de la app con WhatsApp */
 const waNum = p => { let d=String(p||"").replace(/\D/g,""); if(d.length===10&&d[0]==="3") d="57"+d; return d.length>=11&&d.length<=15?d:""; };
 function waPend(l){
@@ -762,7 +762,7 @@ function botCtx(){
 const dayanaOn=()=>S.config.cerebro!==false&&((S.config.cerebro&&S.config.cerebro.tipo==="dayana")||S.tid==="tmvvjcz5p8snnf");
 async function aiReply(l){
   const c=S.config;
-  if(dayanaOn()) return {reply:"En esta empresa "+(c.assistant||"SofIA")+" responde con la información de Dayana (la misma del chat de la página web). Para probarla, escriba a la página de Facebook o al Instagram de la empresa.",handoff:false};
+  if(dayanaOn()) return {reply:"En esta empresa "+(c.assistant||"Laura")+" responde con la información de Dayana (la misma del chat de la página web). Para probarla, escriba a la página de Facebook o al Instagram de la empresa.",handoff:false};
   if(!aiOn()){ const last=(l.messages||[]).filter(m=>m.from==="cliente").slice(-1)[0]; return window.GC_BOT.reply(botCtx(), l, last?last.text:""); }
   if(S.sample){
     const prompt = `Eres "${c.assistant}", el asistente virtual de ${c.company}. Respondes por ${(CHANNELS[l.channel]||CHANNELS.web).label} a un cliente potencial.
@@ -982,15 +982,15 @@ function draw(){
   if(S.view==="bandeja"||S.view==="probar"){ m.querySelectorAll(".msgs").forEach(e=>{ if(!e.dataset.init){ e.scrollTop=e.scrollHeight; e.dataset.init=1; } }); }
 }
 function head(t,p,actions=""){ return `<div class="head"><div><h1>${t}</h1>${p?`<p>${p}</p>`:""}</div><div class="row">${actions}</div></div>`; }
-// Primeros pasos para una empresa nueva: lo que falta para que SofIA empiece a atender (se oculta al completarlo)
+// Primeros pasos para una empresa nueva: lo que falta para que Laura empiece a atender (se oculta al completarlo)
 function primerosPasos(){
   if(isProv()||me().role!=="admin"||(window.GC_USER&&window.GC_USER.demo)) return "";
   const c=S.config||{}, sv=String(c.services||"");
   const kb = sv.trim().length>8 && !/:\s*\$\s*$|desde \$\s*$/m.test(sv) && String(c.hours||"").trim().length>3;
   const pasos=[
-    [kb,"Cuéntele a SofIA de su empresa","Escriba precios, horario y preguntas frecuentes.","conocimiento","Base de conocimiento"],
+    [kb,"Cuéntele a Laura de su empresa","Escriba precios, horario y preguntas frecuentes.","conocimiento","Base de conocimiento"],
     [connOf("web").status==="activo"||connOf("form").status==="activo","Active el chat de su página o el formulario","Copie la línea del chat y pídale a quien maneja su página que la pegue una sola vez.","conexiones","Formularios y conexiones"],
-    [allLeads().length>0,"Pruebe como si fuera un cliente","Escriba una pregunta y vea lo que responde SofIA.","probar","Probar como cliente"],
+    [allLeads().length>0,"Pruebe como si fuera un cliente","Escriba una pregunta y vea lo que responde Laura.","probar","Probar como cliente"],
     [usersArr().length>1,"Invite a su equipo","Cree un usuario para cada asesor (usuarios ilimitados).","usuarios","Usuarios"]];
   const n=pasos.filter(x=>x[0]).length; if(n===pasos.length) return "";
   return `<div class="panel" style="margin-bottom:14px;border:2px solid var(--signal)"><h2 style="margin-top:0">Primeros pasos · ${n} de ${pasos.length} listos</h2><ol style="margin:0;padding-left:20px">${pasos.map(([ok,t,d,v,lb])=>`<li style="margin:8px 0">${ok?"✅ ":""}<b>${t}</b><br><span class="muted">${d}</span>${ok?"":` <button class="btn sm primary" data-view="${v}">${lb}</button>`}</li>`).join("")}</ol></div>`;
@@ -1085,7 +1085,7 @@ function vInbox(){
   return head("Bandeja","Todas las conversaciones del chat de su página, correo, Messenger, Instagram y formularios en un solo lugar.")+`<div class="inbox">${list}${thread}${side}</div>`;
 }
 
-/* ---------- Clientes activos: posventa, soporte y fidelización (SofIA no se olvida del cliente) ---------- */
+/* ---------- Clientes activos: posventa, soporte y fidelización (Laura no se olvida del cliente) ---------- */
 const CARE_DEFAULT = {
   on:true, hourFrom:9, hourTo:19,
   bday:{on:true, text:"¡Feliz cumpleaños, {nombre}! Todo el equipo de {empresa} le desea un día maravilloso. 🎉"},
@@ -1133,7 +1133,7 @@ function vCustomers(){
   L=L.sort((a,b)=>(riskOf(b)?1:0)-(riskOf(a)?1:0) || (b.updatedAt||0)-(a.updatedAt||0));
   const risk=all.filter(riskOf), cases=all.reduce((s,l)=>s+openCases(l).length,0), soon=all.flatMap(l=>upcoming(l,7).map(u=>({...u,l}))).sort((a,b)=>a.i-b.i);
   const sel=S.custSel&&S.leads.get(S.custSel);
-  const autoTxt=featOn("care")?(careCfg().on?`${esc(S.config.assistant||"SofIA")} los acompaña sola: felicita, hace la posventa y pregunta cómo va todo.`:"El acompañamiento automático está apagado (Configurar posventa)."):`Con el plan ${PLANS.pro.label} o superior, ${esc(S.config.assistant||"SofIA")} los acompaña sola: felicitaciones, posventa y encuestas.`;
+  const autoTxt=featOn("care")?(careCfg().on?`${esc(S.config.assistant||"Laura")} los acompaña sola: felicita, hace la posventa y pregunta cómo va todo.`:"El acompañamiento automático está apagado (Configurar posventa)."):`Con el plan ${PLANS.pro.label} o superior, ${esc(S.config.assistant||"Laura")} los acompaña sola: felicitaciones, posventa y encuestas.`;
   return head("Clientes activos",`Las personas que ya le compraron. ${autoTxt}`,
     `<input type="search" id="custQ" value="${esc(S.custQ||"")}" placeholder="Buscar cliente o compra" aria-label="Buscar clientes" style="width:auto;min-width:200px">
      <select id="custF" aria-label="Filtro" style="width:auto"><option value="">Todos</option><option value="riesgo" ${F==="riesgo"?"selected":""}>En riesgo</option><option value="casos" ${F==="casos"?"selected":""}>Con caso abierto</option><option value="fechas" ${F==="fechas"?"selected":""}>Fechas esta semana</option></select>
@@ -1151,7 +1151,7 @@ function vCustomers(){
   <div class="panel">${L.length?`<div class="tablewrap"><table><thead><tr><th>Cliente</th><th>Compra</th><th>Cliente desde</th><th>Satisfacción</th><th>Estado</th><th></th></tr></thead><tbody>
     ${L.slice(0,200).map(l=>{const r=riskOf(l), oc=openCases(l).length;return `<tr ${l.id===S.custSel?'style="background:var(--accent-soft)"':""}><td><b>${esc(l.name||l.phone||"Sin nombre")}</b><br><span class="muted">${esc(l.phone||l.email||"")}</span></td><td>${esc(l.purchase||l.interest||"—")}</td><td>${l.wonAt?fdate(l.wonAt):"—"}</td><td>${l.csat?`<span class="chip ${l.csat>=4?"st-ganado":l.csat===3?"due":"hand"}">${Number(l.csat)||0} de 5</span>`:'<span class="muted">Sin calificar</span>'}</td>
       <td>${r?`<span class="chip hand">En riesgo</span><br><span class="muted" style="font-size:12px">${esc(r.join(" · "))}</span>`:oc?`<span class="chip due">${oc} caso abierto</span>`:'<span class="chip st-ganado">Al día</span>'}</td><td><button class="btn sm" data-cust="${l.id}">Ficha</button></td></tr>`}).join("")}</tbody></table></div>${L.length>200?`<p class="muted" style="font-size:12.5px">Se muestran 200 de ${L.length}. Use la búsqueda.</p>`:""}`
-    :`<div class="empty"><b>${all.length?"No hay clientes con ese filtro":"Aún no hay clientes activos"}</b>${all.length?"Pruebe con otro filtro o búsqueda.":"Cuando un prospecto pase a la etapa «Ganado», aparece aquí y SofIA empieza a acompañarlo."}</div>`}</div>
+    :`<div class="empty"><b>${all.length?"No hay clientes con ese filtro":"Aún no hay clientes activos"}</b>${all.length?"Pruebe con otro filtro o búsqueda.":"Cuando un prospecto pase a la etapa «Ganado», aparece aquí y Laura empieza a acompañarlo."}</div>`}</div>
   ${sel?custDetail(sel):""}</div>`;
 }
 function custDetail(l){
@@ -1160,7 +1160,7 @@ function custDetail(l){
   return `<div class="panel"><div class="row" style="justify-content:space-between"><h2 style="margin:0">${esc(l.name||"Cliente")}</h2><div class="row"><button class="btn sm" data-open="${l.id}">Abrir conversación</button><button class="btn sm ghost" data-cust="">Cerrar</button></div></div>
     ${r?`<div class="note" style="margin-top:10px;background:var(--bad-soft);color:var(--bad)"><b>Cliente en riesgo:</b> ${esc(r.join(" · "))}. Escríbale o llámelo hoy.</div>`:""}
     <h3 style="margin-top:14px">Casos de soporte</h3>
-    ${(l.cases||[]).length?`<div class="list">${[...l.cases].reverse().map(x=>`<div class="item"><div class="t"><b>${x.status==="abierto"?'<span class="chip hand">Abierto</span>':'<span class="chip st-ganado">Resuelto</span>'} ${fdate(x.at)}</b><p>${esc(x.text)}${x.note?`<br><span class="muted">Solución: ${esc(x.note)}</span>`:""}</p></div>${x.status==="abierto"?`<button class="btn sm primary" data-care="resolve" data-case="${esc(x.id)}">Marcar resuelto</button>`:""}</div>`).join("")}</div>`:`<p class="muted">Sin casos. Si el cliente reporta un problema, ${esc(S.config.assistant||"SofIA")} abre el caso sola y le avisa a un asesor.</p>`}
+    ${(l.cases||[]).length?`<div class="list">${[...l.cases].reverse().map(x=>`<div class="item"><div class="t"><b>${x.status==="abierto"?'<span class="chip hand">Abierto</span>':'<span class="chip st-ganado">Resuelto</span>'} ${fdate(x.at)}</b><p>${esc(x.text)}${x.note?`<br><span class="muted">Solución: ${esc(x.note)}</span>`:""}</p></div>${x.status==="abierto"?`<button class="btn sm primary" data-care="resolve" data-case="${esc(x.id)}">Marcar resuelto</button>`:""}</div>`).join("")}</div>`:`<p class="muted">Sin casos. Si el cliente reporta un problema, ${esc(S.config.assistant||"Laura")} abre el caso sola y le avisa a un asesor.</p>`}
     <div class="row" style="flex-wrap:nowrap;margin-top:6px"><input type="text" id="cs-new" placeholder="Registrar un caso (ej.: ruido en el motor)" aria-label="Nuevo caso"><button class="btn sm" data-care="addcase">Abrir caso</button></div>
     <h3 style="margin-top:16px">Ficha personal</h3>
     <div class="fields">
@@ -1174,7 +1174,7 @@ function custDetail(l){
       <label class="f">Lo que conviene recordar del cliente<textarea id="cu-notes" placeholder="Ej.: prefiere que lo llamen en la tarde; su hija se graduó en junio">${esc(l.careNotes||"")}</textarea></label>
       <p class="muted" style="font-size:12px;margin:0">No anote datos de salud, creencias ni otros datos sensibles sin autorización expresa del cliente.</p>
       <div class="row"><button class="btn primary" data-care="save">Guardar ficha</button></div></div>
-    <h3 style="margin-top:16px">Lo que ${esc(S.config.assistant||"SofIA")} le ha enviado</h3>
+    <h3 style="margin-top:16px">Lo que ${esc(S.config.assistant||"Laura")} le ha enviado</h3>
     ${evs.length?`<div class="list">${evs.map(m=>`<div class="item"><div class="t"><b>${fdate(m.at)}</b><p>${esc(m.text)}</p></div></div>`).join("")}</div>`:`<p class="muted">${featOn("care")&&c.on?"Todavía nada. El primer mensaje de posventa sale a los "+(c.steps[0]?.days||3)+" días de la compra.":"El acompañamiento automático no está activo."}</p>`}
     ${l.csatLog&&l.csatLog.length?`<h3 style="margin-top:16px">Calificaciones</h3><p>${l.csatLog.map(x=>`<span class="chip ${x.v>=4?"st-ganado":x.v===3?"due":"hand"}">${Number(x.v)||0} · ${fdate(x.at)}</span>`).join(" ")}</p>`:""}
   </div>`;
@@ -1183,7 +1183,7 @@ function careSettings(){
   const c=careCfg(), T=(id,o,label)=>`<div style="display:grid;gap:6px;padding:10px 0;border-bottom:1px solid var(--line)"><label class="toggle"><input type="checkbox" id="cc-${id}-on" ${o.on?"checked":""}> ${label}</label><label class="f">Mensaje<textarea id="cc-${id}-t">${esc(o.text)}</textarea></label></div>`;
   return `<div class="panel" style="margin-bottom:14px"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Posventa y fidelización</h2><button class="btn sm ghost" data-care="cfgclose">Cerrar</button></div>
     ${featOn("care")?"":`<p class="note">Los mensajes automáticos se activan con el plan ${PLANS.pro.label} o superior. Puede dejarlos listos desde ya.</p>`}
-    <label class="toggle"><input type="checkbox" id="cc-on" ${c.on?"checked":""}> ${esc(S.config.assistant||"SofIA")} acompaña sola a los clientes activos (un mensaje al día como máximo por cliente)</label>
+    <label class="toggle"><input type="checkbox" id="cc-on" ${c.on?"checked":""}> ${esc(S.config.assistant||"Laura")} acompaña sola a los clientes activos (un mensaje al día como máximo por cliente)</label>
     <div class="grid g2" style="margin-top:8px"><label class="f">Enviar desde las (hora)<input type="number" id="cc-from" min="7" max="18" value="${Number(c.hourFrom)||9}"></label><label class="f">Hasta las (hora)<input type="number" id="cc-to" min="8" max="19" value="${Number(c.hourTo)||19}"></label></div>
     <p class="muted" style="font-size:12.5px;margin:4px 0 0">Por la Ley 2300 de 2023 nunca se escribe los domingos ni festivos, y los sábados solo de 8 a. m. a 3 p. m. Los saludos de esos días salen el siguiente día hábil.</p>
     <h3 style="margin-top:12px">Fechas especiales</h3>
@@ -1281,16 +1281,16 @@ function vSim(){
     </div></div>`;
 }
 
-// Aviso de textos de ejemplo sin llenar (SofIA no los usa, pero el cliente se queda sin respuesta)
+// Aviso de textos de ejemplo sin llenar (Laura no los usa, pero el cliente se queda sin respuesta)
 function kbPendientes(){ const c=S.config; const faqs=(c.faqs||[]).filter(f=>/^(indique|liste|escriba aqu[ií])\b/i.test(String(f.a||"").trim())).map(f=>f.q);
   const precios=String(c.services||"").split("\n").filter(x=>/\$\s*$/.test(x.trim())).length;
   if(!faqs.length && !precios) return "";
-  return `<div class="note" style="margin-bottom:14px;background:#FFF6E5;border-color:#F0C36D"><b>Complete estos datos para que ${esc(c.assistant||"SofIA")} pueda responder:</b><ul style="margin:6px 0 0 18px">${precios?`<li>${precios} precio(s) sin valor en «Servicios y precios» (las líneas que terminan en $).</li>`:""}${faqs.map(q=>`<li>Respuesta de ejemplo sin llenar: «${esc(q)}»</li>`).join("")}</ul><span class="muted">Mientras estén así, ${esc(c.assistant||"SofIA")} no las usa y le pasa la pregunta a un asesor.</span></div>`; }
+  return `<div class="note" style="margin-bottom:14px;background:#FFF6E5;border-color:#F0C36D"><b>Complete estos datos para que ${esc(c.assistant||"Laura")} pueda responder:</b><ul style="margin:6px 0 0 18px">${precios?`<li>${precios} precio(s) sin valor en «Servicios y precios» (las líneas que terminan en $).</li>`:""}${faqs.map(q=>`<li>Respuesta de ejemplo sin llenar: «${esc(q)}»</li>`).join("")}</ul><span class="muted">Mientras estén así, ${esc(c.assistant||"Laura")} no las usa y le pasa la pregunta a un asesor.</span></div>`; }
 function vKB(){
   const c=S.config;
   return head("Base de conocimiento","Lo que el asistente sabe de la empresa. Mientras más completa, mejores respuestas da. Cada cliente que compre el sistema tiene la suya.",
     `<button class="btn primary" data-act="savekb">Guardar cambios</button>`)
-  + (dayanaOn()?`<div class="panel" style="border-left:4px solid var(--brand,#2563eb)"><h2 style="margin:0 0 6px">Una sola base de conocimientos: la de Dayana</h2><p style="margin:0;color:var(--ink-2)">${esc(S.config.assistant||"SofIA")} responde en Messenger, Instagram y los demás canales con la misma información de Dayana, la asesora de la página web (sus páginas, documentos, calendario y notas). Para actualizar lo que responde, actualice Dayana: el cambio aplica en todos los canales a la vez. Lo que está abajo ya no se usa para responder.</p></div>`:"")
+  + (dayanaOn()?`<div class="panel" style="border-left:4px solid var(--brand,#2563eb)"><h2 style="margin:0 0 6px">Una sola base de conocimientos: la de Dayana</h2><p style="margin:0;color:var(--ink-2)">${esc(S.config.assistant||"Laura")} responde en Messenger, Instagram y los demás canales con la misma información de Dayana, la asesora de la página web (sus páginas, documentos, calendario y notas). Para actualizar lo que responde, actualice Dayana: el cambio aplica en todos los canales a la vez. Lo que está abajo ya no se usa para responder.</p></div>`:"")
   + kbPendientes()
   + `<div class="grid g2" style="align-items:start">
     <div class="panel"><h2>Datos de la empresa</h2><div class="fields">
@@ -1411,7 +1411,7 @@ function metaBox(){
   const adm=me().role==="admin"&&!isProv();
   let h=`<div class="panel" style="background:var(--soft-blue,#E8F1FA);margin:8px 0 12px">`;
   if(S.metaMsg) h+=`<p class="note" style="margin-top:0">${esc(S.metaMsg)}</p>`;
-  if(m.conectada) h+=`<p style="margin:0 0 8px"><b>Conectada:</b> página «${esc(m.pagina)}»${m.instagram?` e Instagram @${esc(m.instagram)}`:" (sin Instagram vinculado)"}. SofIA responde Messenger${m.instagram?" e Instagram":""}.</p>`+(adm?`<div class="row"><button class="btn sm" data-meta="conectar">Cambiar de página</button><button class="btn sm ghost" data-meta="desconectar">Desconectar</button></div>`:"");
+  if(m.conectada) h+=`<p style="margin:0 0 8px"><b>Conectada:</b> página «${esc(m.pagina)}»${m.instagram?` e Instagram @${esc(m.instagram)}`:" (sin Instagram vinculado)"}. Laura responde Messenger${m.instagram?" e Instagram":""}.</p>`+(adm?`<div class="row"><button class="btn sm" data-meta="conectar">Cambiar de página</button><button class="btn sm ghost" data-meta="desconectar">Desconectar</button></div>`:"");
   else if(m.pendientes&&m.pendientes.length) h+=`<p style="margin:0 0 8px"><b>Elija la página de la empresa:</b></p><div class="row" style="flex-wrap:wrap">${m.pendientes.map(p=>`<button class="btn sm primary" data-meta="elegir|${esc(p.id)}">${esc(p.name)}${p.ig?" · Instagram @"+esc(p.ig):""}</button>`).join("")}</div>`;
   else if(!m.listo) h+=`<p style="margin:0">La conexión directa con Facebook e Instagram se está habilitando con Meta. Le avisaremos por correo apenas esté lista; no tiene que hacer nada más.</p>`;
   else if(!m.plan) h+=`<p style="margin:0">Messenger, Instagram y los formularios de anuncios están en los planes Profesional y Empresarial.</p>`;
@@ -1422,7 +1422,7 @@ document.addEventListener("click", async e=>{
   const b=e.target.closest("[data-meta]"); if(!b) return; const [a,arg]=b.dataset.meta.split("|");
   if(a==="conectar"){ b.disabled=true; try{ const r=await window.GC_req("POST","/api/meta/conectar",{}); location.href=r.url; }catch(err){ b.disabled=false; toast(err.message); } return; }
   if(a==="elegir"){ metaElegir(arg); return; }
-  if(a==="desconectar"){ if(!confirm("¿Desconectar Facebook e Instagram? SofIA dejará de responder los mensajes de la página.")) return; try{ await window.GC_req("POST","/api/meta/desconectar",{}); S.meta=null; S.metaMsg="Facebook e Instagram quedaron desconectados."; render(); }catch(err){ toast(err.message); } }
+  if(a==="desconectar"){ if(!confirm("¿Desconectar Facebook e Instagram? Laura dejará de responder los mensajes de la página.")) return; try{ await window.GC_req("POST","/api/meta/desconectar",{}); S.meta=null; S.metaMsg="Facebook e Instagram quedaron desconectados."; render(); }catch(err){ toast(err.message); } }
 });
 // Al volver de la ventana de Meta (#conexiones?meta=…)
 function metaVolver(){ const q=(location.hash.match(/[?&]meta=(\w+)/)||[])[1]; if(!q) return; history.replaceState(null,"",location.pathname);
@@ -1576,16 +1576,16 @@ async function saveFile(filename, text){
 
 /* ---------- plans & usage ---------- */
 function aiCostUSD(){ const u=S.usage, r=platform().aiRates; return (u.inTok||0)/1e6*r.inp+(u.outTok||0)/1e6*r.out; }
-/* ---------- Market: SofIA con inteligencia artificial (módulo de pago) ----------
+/* ---------- Market: Laura con inteligencia artificial (módulo de pago) ----------
    Igual que en el servidor (server/ia.js): las reglas responden gratis; la IA solo entra cuando las reglas no saben,
-   cada respuesta con IA gasta 1 crédito y, sin créditos, SofIA sigue con las reglas. Se paga con Bold, por 30 días. */
+   cada respuesta con IA gasta 1 crédito y, sin créditos, Laura sigue con las reglas. Se paga con Bold, por 30 días. */
 const IA_PACKS = {ia500:{n:500, price:59000, label:"500 respuestas"}, ia2000:{n:2000, price:179000, label:"2.000 respuestas"}, ia6000:{n:6000, price:449000, label:"6.000 respuestas"}};
 function iaPanel(){
   if(SRV && !S.iaEstado && !S.iaCargando){ S.iaCargando=true; window.GC_req("GET","/api/ia/estado").then(j=>{ S.iaEstado=j; S.iaCargando=false; render(); }).catch(()=>{ S.iaCargando=false; }); }
   const e=(S.iaEstado&&S.iaEstado.empresa)||{}, t=tenant();
   const no = (S.iaEstado&&S.iaEstado.puede) || (!featOn("ia")?`Disponible desde el plan ${PLANS.pro.label}.`:t.demo||(window.GC_USER&&window.GC_USER.demo)?"En la demostración no se compran paquetes.":(!t.paidOnce||estadoPago(t).k==="prueba")?"Se compra después del primer pago de la mensualidad (no está en la prueba gratis).":"");
   const admin = me().role==="admin";
-  return `<div class="panel"><div class="row" style="justify-content:space-between;align-items:flex-start"><div><h2 style="margin:0">${esc(S.config.assistant||"SofIA")} con inteligencia artificial</h2><p class="muted" style="margin:4px 0 0;max-width:70ch">Módulo opcional del Market. Sin él, ${esc(S.config.assistant||"SofIA")} responde con su Base de conocimiento, el menú y la agenda, sin costo. Con un paquete, cuando un cliente pregunta algo que las respuestas automáticas no saben, ${esc(S.config.assistant||"SofIA")} le responde con inteligencia artificial usando la información de su empresa. Cada respuesta con IA gasta 1 de su paquete; si se acaban, sigue respondiendo como siempre.</p></div>
+  return `<div class="panel"><div class="row" style="justify-content:space-between;align-items:flex-start"><div><h2 style="margin:0">${esc(S.config.assistant||"Laura")} con inteligencia artificial</h2><p class="muted" style="margin:4px 0 0;max-width:70ch">Módulo opcional del Market. Sin él, ${esc(S.config.assistant||"Laura")} responde con su Base de conocimiento, el menú y la agenda, sin costo. Con un paquete, cuando un cliente pregunta algo que las respuestas automáticas no saben, ${esc(S.config.assistant||"Laura")} le responde con inteligencia artificial usando la información de su empresa. Cada respuesta con IA gasta 1 de su paquete; si se acaban, sigue respondiendo como siempre.</p></div>
     ${e.interna?`<span class="chip st-ganado">Activa · empresa interna (saldo de SkyNet Genesis)</span>`:e.activa?`<span class="chip st-ganado">Activa · quedan ${Number(e.left).toLocaleString("es-CO")} hasta el ${fechaPago(e.until)}</span>`:e.sinSaldo?`<span class="chip due">Tope de uso alcanzado</span>`:`<span class="chip">Sin paquete</span>`}</div>
     <div class="grid g3" style="margin-top:12px">${Object.entries(IA_PACKS).map(([id,p])=>`<div class="kpi"><small>${p.label}</small><b style="font-size:24px">${cop(p.price)}</b><em>Pago único por 30 días · ${cop(Math.round(p.price/p.n))} por respuesta</em>
       <div style="margin-top:8px">${!no&&admin&&SRV?`<button class="btn sm primary" data-bold="ia" data-pack="${id}">Comprar</button>`:""}</div></div>`).join("")}</div>
@@ -1650,7 +1650,7 @@ function vPlans(){
   const usd=aiCostUSD(), per=u.calls?usd/u.calls:0;
   const list={
     basico:["Chat para la página web","Formulario de contacto","Respuestas automáticas","Tablero de prospectos, clientes activos e importación CSV","Conversaciones ilimitadas","Usuarios ilimitados"],
-    pro:["Todo lo del Básico","Respuestas y posventa por correo","Seguimiento automático por etapas","Clientes activos: posventa, cumpleaños, encuestas y casos de soporte","Módulo opcional: recordatorios de pago","Módulo opcional: SofIA con inteligencia artificial (paquetes desde $59.000)","Módulo opcional: Asesor con IA para su página web (usa los mismos paquetes)","Conversaciones ilimitadas","Usuarios ilimitados","Una mejora mensual incluida"],
+    pro:["Todo lo del Básico","Respuestas y posventa por correo","Seguimiento automático por etapas","Clientes activos: posventa, cumpleaños, encuestas y casos de soporte","Módulo opcional: recordatorios de pago","Módulo opcional: Laura con inteligencia artificial (paquetes desde $59.000)","Módulo opcional: Asesor con IA para su página web (usa los mismos paquetes)","Conversaciones ilimitadas","Usuarios ilimitados","Una mejora mensual incluida"],
     empresarial:["Todo lo del Profesional",`Varias sedes: 1 incluida y ${cop(p.sede||0)} al mes por cada sede adicional`,"Webhook y API para conectar sus sistemas (Zapier, Make o el programa de su empresa)","Informes mensuales","Conversaciones ilimitadas","Usuarios ilimitados","Dos mejoras mensuales y soporte prioritario"]
   };
   const prov=isProv();
@@ -1965,7 +1965,7 @@ const BILL_DEFAULT = {
   // Igual que el servidor (server/engine.js): disponible el día 1, aviso diario del 5 al 9 y cierre el día 10
   steps:[
     {offset:-3, text:"Hola {empresa}, ya está disponible su mensualidad de Agente-IA de {periodo} por {saldo}. Puede pagarla hasta el {vence}. Desde el día 5 verá un aviso y, si no se ha pagado, el {cierre} se cierra el acceso. {pago}"},
-    {offset:1, text:"{empresa}, su mensualidad de Agente-IA de {periodo} ({saldo}) sigue sin pagar. Quedan 5 días: si no se paga, el {cierre} se cierra el acceso y SofIA deja de responderles a sus clientes. {pago}"},
+    {offset:1, text:"{empresa}, su mensualidad de Agente-IA de {periodo} ({saldo}) sigue sin pagar. Quedan 5 días: si no se paga, el {cierre} se cierra el acceso y Laura deja de responderles a sus clientes. {pago}"},
     {offset:2, text:"{empresa}, quedan 4 días para pagar la mensualidad de Agente-IA de {periodo} ({saldo}). El {cierre} se cierra el acceso si no se ha pagado. {pago}"},
     {offset:3, text:"{empresa}, quedan 3 días para pagar la mensualidad de Agente-IA de {periodo} ({saldo}). El {cierre} se cierra el acceso si no se ha pagado. {pago}"},
     {offset:4, text:"{empresa}, quedan 2 días para pagar la mensualidad de Agente-IA de {periodo} ({saldo}). El {cierre} se cierra el acceso si no se ha pagado. {pago}"},
@@ -2273,7 +2273,7 @@ document.addEventListener("click", async e=>{
 });
 /* ---------- Market: «Asesor con IA para su página web» ---------- */
 function vAsesor(){
-  const A=Object.assign({on:false,urls:[],notas:"",casos:"",wa:"",dominios:[]}, S.config.asesor||{}), nm=esc(S.config.assistant||"SofIA");
+  const A=Object.assign({on:false,urls:[],notas:"",casos:"",wa:"",dominios:[]}, S.config.asesor||{}), nm=esc(S.config.assistant||"Laura");
   if(SRV && !S.iaEstado && !S.iaCargando){ S.iaCargando=true; window.GC_req("GET","/api/ia/estado").then(j=>{ S.iaEstado=j; S.iaCargando=false; render(); }).catch(()=>{ S.iaCargando=false; }); }
   if(SRV && !S.asEst && !S.asEstC){ S.asEstC=true; window.GC_req("GET","/api/asesor/estado").then(j=>{ S.asEst=j; render(); }).catch(()=>{}); }
   const e=(S.iaEstado&&S.iaEstado.empresa)||{}, E=S.asEst||{}, web=(S.conns&&S.conns.web&&S.conns.web.status)==="activo";
@@ -2320,7 +2320,7 @@ document.addEventListener("click", async e=>{
 function boldPanel(){
   const L=boldArr(), rev=S.boldRevisar||[];
   return `<div class="panel" style="margin-bottom:14px"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Pagos con Bold${rev.length?` · <span class="chip hand">${rev.length} para revisar</span>`:""}</h2>${SRV?'<button class="btn sm" data-bold="prueba">Pago de prueba de $1.000</button>':""}</div>
-    ${(()=>{ if(SRV && !S.iaPlat && !S.iaPlatC){ S.iaPlatC=true; window.GC_req("GET","/api/ia/estado").then(j=>{ S.iaPlat=j.plataforma||{}; render(); }).catch(()=>{}); } const p=S.iaPlat; return p?`<p class="note" style="margin:8px 0">Inteligencia artificial este mes (todas las empresas): <b>US$ ${Number(p.usdMes||0).toFixed(2)}</b> de un tope de US$ ${Number(p.topeUSD||0).toFixed(0)}. Al llegar al tope, ${esc("SofIA")} sigue respondiendo con reglas y no se gasta más.${p.topeInternasUSD?` Empresas internas (saldo gratis de la cuenta de Anthropic): <b>US$ ${Number(p.internasUSD||0).toFixed(2)}</b> de US$ ${Number(p.topeInternasUSD).toFixed(0)} en total.`:""}</p>`:""; })()}
+    ${(()=>{ if(SRV && !S.iaPlat && !S.iaPlatC){ S.iaPlatC=true; window.GC_req("GET","/api/ia/estado").then(j=>{ S.iaPlat=j.plataforma||{}; render(); }).catch(()=>{}); } const p=S.iaPlat; return p?`<p class="note" style="margin:8px 0">Inteligencia artificial este mes (todas las empresas): <b>US$ ${Number(p.usdMes||0).toFixed(2)}</b> de un tope de US$ ${Number(p.topeUSD||0).toFixed(0)}. Al llegar al tope, ${esc("Laura")} sigue respondiendo con reglas y no se gasta más.${p.topeInternasUSD?` Empresas internas (saldo gratis de la cuenta de Anthropic): <b>US$ ${Number(p.internasUSD||0).toFixed(2)}</b> de US$ ${Number(p.topeInternasUSD).toFixed(0)} en total.`:""}</p>`:""; })()}
     <p class="muted" style="font-size:12.5px">Los pagos llegan solos desde Bold y actualizan «Pagado hasta». Si un pago no cuadra (valor menor al plan o empresa desconocida) queda aquí para revisar; nunca se pierde. El Superadministrador no regala meses: solo corrige un pago que Bold aprobó y no se aplicó.</p>
     ${rev.length?`<div class="list">${rev.map(r=>`<div class="item"><div class="t"><b>${esc(S.tenants.get(String(r.empresa||"").split("__")[0])?.name||r.empresa||"")} · ${cop(r.valor)}</b><p>${esc(r.motivo||"")} · plan ${esc(r.plan||"")} · pago ${esc(r.pago_id||"")} · ${fdate(r.at)}</p></div><div class="row" style="flex-wrap:nowrap"><input type="text" data-revnota="${esc(r.id)}" placeholder="Qué se hizo (ej.: devuelto en Bold)" aria-label="Nota de revisión" style="min-width:200px"><button class="btn sm" data-bold="revisado" data-id="${esc(r.id)}">Marcar revisado</button></div></div>`).join("")}</div>`:""}
     ${SRV?`<div class="row" style="margin:10px 0;flex-wrap:nowrap"><input type="text" id="bold-fix" placeholder="Transacción o pedido de Bold (ej.: TQAB5B9O5GN)" aria-label="Transacción de Bold" style="max-width:340px"><button class="btn sm" data-bold="corregir">Aplicar un pago aprobado que no llegó</button></div><p class="muted" style="font-size:12.5px;margin:0 0 8px">El sistema lo confirma con Bold antes de aplicarlo; un pago que Bold no tenga no se puede registrar.</p>`:""}
@@ -2533,16 +2533,16 @@ async function toggleTask(leadId, tid){ const l=S.leads.get(leadId); if(!l) retu
 
 /* ---------- plantillas por sector ---------- */
 const SECTOR_TPL = {
-  "Salud / IPS":{assistant:"SofIA", services:"- Consulta de medicina general: $\n- Consulta especializada: $\n- Exámenes de laboratorio: $\n- Medicina laboral y exámenes ocupacionales: $", faqs:[{q:"¿Atienden por EPS?",a:"Indique aquí si atiende particular, EPS o prepagadas."},{q:"¿Necesito orden médica?",a:"Indique qué servicios requieren orden médica."},{q:"¿Cómo me preparo para los exámenes?",a:"Indique ayuno y recomendaciones."}], agendaServices:["Medicina general","Especialista","Laboratorio","Examen ocupacional"]},
-  "Odontología":{assistant:"SofIA", services:"- Valoración: $\n- Limpieza: $\n- Resinas: desde $\n- Ortodoncia: cuota inicial $ y controles $", faqs:[{q:"¿Cuánto cuesta una limpieza?",a:"Escriba aquí el precio de la limpieza."},{q:"¿Financian tratamientos?",a:"Indique si hay cuotas o financiación."}], agendaServices:["Valoración","Limpieza","Control de ortodoncia"]},
-  "Colegio / educación":{assistant:"SofIA", services:"- Matrícula: $\n- Pensión mensual: $\n- Transporte: $\n- Uniformes: $", faqs:[{q:"¿Hay cupos?",a:"Indique los grados con cupo disponible."},{q:"¿Qué documentos piden para matricular?",a:"Liste los documentos requeridos."},{q:"¿Cuál es el horario?",a:"Indique la jornada escolar."}], agendaServices:["Visita al colegio","Entrevista de admisión"]},
-  "Instituto técnico / cursos":{assistant:"SofIA", services:"- Programa técnico: valor del semestre $\n- Cursos cortos: $\n- Diplomados: $", faqs:[{q:"¿Cuánto dura el programa?",a:"Indique la duración."},{q:"¿Es virtual o presencial?",a:"Indique la modalidad."},{q:"¿Cuándo inician las clases?",a:"Indique la próxima fecha de inicio."}], agendaServices:["Asesoría de inscripción"]},
-  "Tienda / almacén":{assistant:"SofIA", services:"- Producto: $\n- Envío o domicilio: desde $", faqs:[{q:"¿Hacen envíos?",a:"Indique ciudades, valor y tiempo de entrega."},{q:"¿Qué medios de pago reciben?",a:"Indique los medios de pago."},{q:"¿Tienen garantía?",a:"Indique la garantía y cómo se hace un cambio."}], agendaServices:[]},
-  "Comercio / ferretería":{assistant:"SofIA", services:"- Producto: $\n- Domicilio: desde $", faqs:[{q:"¿Hacen domicilios?",a:"Indique zonas y valor del domicilio."},{q:"¿Qué medios de pago reciben?",a:"Indique los medios de pago."}], agendaServices:[]},
-  "Concesionario / vehículos":{assistant:"SofIA", services:"- Vehículo nuevo (modelo): desde $\n- Vehículo usado: desde $\n- Mantenimiento: desde $", faqs:[{q:"¿Tienen financiación?",a:"Indique entidades, cuota inicial y plazos."},{q:"¿Reciben mi carro como parte de pago?",a:"Indique si reciben usados y cómo se avalúan."},{q:"¿Puedo hacer una prueba de manejo?",a:"Indique días y requisitos (licencia vigente)."}], agendaServices:["Prueba de manejo","Asesoría de compra","Cita de taller"]},
-  "Inmobiliaria":{assistant:"SofIA", services:"- Arriendos: \n- Ventas: \n- Avalúos: $", faqs:[{q:"¿Qué requisitos piden para arrendar?",a:"Liste los requisitos y codeudores."}], agendaServices:["Visita a inmueble"]},
-  "Restaurante":{assistant:"SofIA", services:"- Menú del día: $\n- Domicilios: ", faqs:[{q:"¿Tienen reservas?",a:"Indique cómo reservar."},{q:"¿Hacen domicilios?",a:"Indique zonas y horario."}], agendaServices:["Reserva de mesa"]},
-  "Taller / servicios técnicos":{assistant:"SofIA", services:"- Diagnóstico: $\n- Mantenimiento: $", faqs:[{q:"¿Cuánto se demora el servicio?",a:"Indique tiempos promedio."}], agendaServices:["Diagnóstico","Mantenimiento"]}
+  "Salud / IPS":{assistant:"Laura", services:"- Consulta de medicina general: $\n- Consulta especializada: $\n- Exámenes de laboratorio: $\n- Medicina laboral y exámenes ocupacionales: $", faqs:[{q:"¿Atienden por EPS?",a:"Indique aquí si atiende particular, EPS o prepagadas."},{q:"¿Necesito orden médica?",a:"Indique qué servicios requieren orden médica."},{q:"¿Cómo me preparo para los exámenes?",a:"Indique ayuno y recomendaciones."}], agendaServices:["Medicina general","Especialista","Laboratorio","Examen ocupacional"]},
+  "Odontología":{assistant:"Laura", services:"- Valoración: $\n- Limpieza: $\n- Resinas: desde $\n- Ortodoncia: cuota inicial $ y controles $", faqs:[{q:"¿Cuánto cuesta una limpieza?",a:"Escriba aquí el precio de la limpieza."},{q:"¿Financian tratamientos?",a:"Indique si hay cuotas o financiación."}], agendaServices:["Valoración","Limpieza","Control de ortodoncia"]},
+  "Colegio / educación":{assistant:"Laura", services:"- Matrícula: $\n- Pensión mensual: $\n- Transporte: $\n- Uniformes: $", faqs:[{q:"¿Hay cupos?",a:"Indique los grados con cupo disponible."},{q:"¿Qué documentos piden para matricular?",a:"Liste los documentos requeridos."},{q:"¿Cuál es el horario?",a:"Indique la jornada escolar."}], agendaServices:["Visita al colegio","Entrevista de admisión"]},
+  "Instituto técnico / cursos":{assistant:"Laura", services:"- Programa técnico: valor del semestre $\n- Cursos cortos: $\n- Diplomados: $", faqs:[{q:"¿Cuánto dura el programa?",a:"Indique la duración."},{q:"¿Es virtual o presencial?",a:"Indique la modalidad."},{q:"¿Cuándo inician las clases?",a:"Indique la próxima fecha de inicio."}], agendaServices:["Asesoría de inscripción"]},
+  "Tienda / almacén":{assistant:"Laura", services:"- Producto: $\n- Envío o domicilio: desde $", faqs:[{q:"¿Hacen envíos?",a:"Indique ciudades, valor y tiempo de entrega."},{q:"¿Qué medios de pago reciben?",a:"Indique los medios de pago."},{q:"¿Tienen garantía?",a:"Indique la garantía y cómo se hace un cambio."}], agendaServices:[]},
+  "Comercio / ferretería":{assistant:"Laura", services:"- Producto: $\n- Domicilio: desde $", faqs:[{q:"¿Hacen domicilios?",a:"Indique zonas y valor del domicilio."},{q:"¿Qué medios de pago reciben?",a:"Indique los medios de pago."}], agendaServices:[]},
+  "Concesionario / vehículos":{assistant:"Laura", services:"- Vehículo nuevo (modelo): desde $\n- Vehículo usado: desde $\n- Mantenimiento: desde $", faqs:[{q:"¿Tienen financiación?",a:"Indique entidades, cuota inicial y plazos."},{q:"¿Reciben mi carro como parte de pago?",a:"Indique si reciben usados y cómo se avalúan."},{q:"¿Puedo hacer una prueba de manejo?",a:"Indique días y requisitos (licencia vigente)."}], agendaServices:["Prueba de manejo","Asesoría de compra","Cita de taller"]},
+  "Inmobiliaria":{assistant:"Laura", services:"- Arriendos: \n- Ventas: \n- Avalúos: $", faqs:[{q:"¿Qué requisitos piden para arrendar?",a:"Liste los requisitos y codeudores."}], agendaServices:["Visita a inmueble"]},
+  "Restaurante":{assistant:"Laura", services:"- Menú del día: $\n- Domicilios: ", faqs:[{q:"¿Tienen reservas?",a:"Indique cómo reservar."},{q:"¿Hacen domicilios?",a:"Indique zonas y horario."}], agendaServices:["Reserva de mesa"]},
+  "Taller / servicios técnicos":{assistant:"Laura", services:"- Diagnóstico: $\n- Mantenimiento: $", faqs:[{q:"¿Cuánto se demora el servicio?",a:"Indique tiempos promedio."}], agendaServices:["Diagnóstico","Mantenimiento"]}
 };
 
 /* ---------- resumen diario ---------- */
@@ -2593,13 +2593,13 @@ function vMyDay(){
     <div class="kpi"><small>Citas de hoy</small><b>${citas.length}</b><em>Agenda</em></div>
     <div class="kpi ${casos.length?"alert":""}"><small>Sus clientes</small><b>${casos.length}</b><em>Casos abiertos · ${hoyF.length} fecha${hoyF.length===1?"":"s"} especial${hoyF.length===1?"":"es"} hoy</em></div>
     ${featOn("collect")&&canView("cobros")?`<div class="kpi ${cob.length?"alert":""}"><small>Cobros en mora</small><b>${cob.length}</b><em>De sus clientes</em></div>`:""}</div>
-  ${waL.length?`<div class="panel" style="margin-bottom:14px"><h2>Enviar por WhatsApp · ${waL.length}</h2><p class="muted" style="font-size:12.5px;margin:-4px 0 8px">Estos clientes solo dejaron su celular o ya se fueron del chat, así que ${esc(S.config.assistant||"SofIA")} no les puede escribir. Pulse el botón: se abre su WhatsApp con el mensaje ya escrito; usted solo pulsa «Enviar».</p><div class="list">${waL.slice(0,15).map(({l,m})=>`<div class="item"><div class="t"><b>${esc(l.name||l.phone)}</b><p>${esc(m.text.length>140?m.text.slice(0,140)+"…":m.text)}</p></div><div class="row" style="flex-wrap:nowrap">${waBtn(l,m)}<button class="btn sm ghost" data-open="${l.id}">Abrir</button></div></div>`).join("")}</div></div>`:""}
+  ${waL.length?`<div class="panel" style="margin-bottom:14px"><h2>Enviar por WhatsApp · ${waL.length}</h2><p class="muted" style="font-size:12.5px;margin:-4px 0 8px">Estos clientes solo dejaron su celular o ya se fueron del chat, así que ${esc(S.config.assistant||"Laura")} no les puede escribir. Pulse el botón: se abre su WhatsApp con el mensaje ya escrito; usted solo pulsa «Enviar».</p><div class="list">${waL.slice(0,15).map(({l,m})=>`<div class="item"><div class="t"><b>${esc(l.name||l.phone)}</b><p>${esc(m.text.length>140?m.text.slice(0,140)+"…":m.text)}</p></div><div class="row" style="flex-wrap:nowrap">${waBtn(l,m)}<button class="btn sm ghost" data-open="${l.id}">Abrir</button></div></div>`).join("")}</div></div>`:""}
   <div class="grid g2" style="align-items:start">
     <div class="panel"><h2>Responder primero</h2><p class="muted" style="font-size:12.5px;margin:-4px 0 8px">Llegan solas del chat de su página, el formulario, el correo y las redes. Cuando usted responde en la Bandeja, la persona sale de esta lista.</p>${wait.length?`<div class="list">${wait.map(l=>`<div class="item"><div class="t"><b>${esc(l.name||l.phone||"Sin nombre")}</b><p>${esc((l.messages||[]).filter(m=>m.from==="cliente").slice(-1)[0]?.text||"")}</p></div><div class="row">${slaLate(l)?`<span class="chip hand">${waitingMin(l)} min</span>`:`<span class="chip">${waitingMin(l)} min</span>`}<button class="btn sm primary" data-open="${l.id}">Responder</button></div></div>`).join("")}</div>`:'<p class="muted">Nadie está esperando. Muy bien.</p>'}</div>
     <div class="panel"><h2>Tareas</h2>${tasks.length?`<div class="list">${tasks.map(t=>`<div class="item"><label class="toggle t" style="align-items:flex-start"><input type="checkbox" data-ptask="${t.lead.id}|${t.id}"><span><b>${esc(t.text)}</b><br><span class="muted">${esc(t.lead.name||"")} · ${t.due?((t.due<now()?"vencida ":"")+fdt(t.due)):"sin fecha"}</span></span></label><button class="btn sm" data-open="${t.lead.id}">Abrir</button></div>`).join("")}</div>`:'<p class="muted">Sin tareas pendientes para hoy. Cree tareas desde la ficha de cada cliente.</p>'}</div>
     <div class="panel"><h2>Citas de hoy</h2>${citas.length?`<div class="list">${citas.map(a=>`<div class="item"><div class="t"><b>${new Date(a.at).toLocaleTimeString("es-CO",{hour:"numeric",minute:"2-digit"})} · ${esc(a.client)}</b><p>${esc(a.service)}${a.sede?" · "+esc(sedeName(a.sede)):""}</p></div><button class="btn sm" data-view="agenda">Ver</button></div>`).join("")}</div>`:'<p class="muted">No hay citas hoy.</p>'}</div>
     <div class="panel"><h2>Seguimientos y cobros</h2>${fol.length||cob.length?`<div class="list">${fol.map(l=>`<div class="item"><div class="t"><b>${esc(l.name||"Sin nombre")}</b><p>Seguimiento pendiente</p></div><button class="btn sm" data-open="${l.id}">Abrir</button></div>`).join("")}${cob.map(i=>`<div class="item"><div class="t"><b>${esc(i.client)}</b><p>${cop(balOf(i))} · ${lateDays(i)} ${(lateDays(i))===1?"día":"días"} de mora</p></div><button class="btn sm" data-view="cobros">Cobros</button></div>`).join("")}</div>`:'<p class="muted">Nada pendiente.</p>'}</div>
-    <div class="panel"><h2>Sus clientes activos</h2><p class="muted" style="font-size:12.5px;margin:-4px 0 8px">Son los prospectos que usted marcó como «Ganado». Los casos los abre ${esc(S.config.assistant||"SofIA")} cuando el cliente reporta un problema; las fechas salen de la ficha de cada cliente.</p>${casos.length||hoyF.length||riesgo.length?`<div class="list">${casos.map(l=>`<div class="item"><div class="t"><b>${esc(l.name||l.phone||"Sin nombre")}</b><p>Caso abierto: ${esc(openCases(l)[0].text||"")}</p></div><button class="btn sm primary" data-cust="${l.id}">Atender</button></div>`).join("")}${hoyF.map(u=>`<div class="item"><div class="t"><b>${esc(u.l.name||"")}</b><p>Hoy: ${esc(u.t)}</p></div><button class="btn sm" data-cust="${u.l.id}">Ficha</button></div>`).join("")}${riesgo.map(l=>`<div class="item"><div class="t"><b>${esc(l.name||"")}</b><p>En riesgo: ${esc(riskOf(l).join(" · "))}</p></div><button class="btn sm" data-cust="${l.id}">Ficha</button></div>`).join("")}</div>`:'<p class="muted">Sus clientes están al día.</p>'}</div>
+    <div class="panel"><h2>Sus clientes activos</h2><p class="muted" style="font-size:12.5px;margin:-4px 0 8px">Son los prospectos que usted marcó como «Ganado». Los casos los abre ${esc(S.config.assistant||"Laura")} cuando el cliente reporta un problema; las fechas salen de la ficha de cada cliente.</p>${casos.length||hoyF.length||riesgo.length?`<div class="list">${casos.map(l=>`<div class="item"><div class="t"><b>${esc(l.name||l.phone||"Sin nombre")}</b><p>Caso abierto: ${esc(openCases(l)[0].text||"")}</p></div><button class="btn sm primary" data-cust="${l.id}">Atender</button></div>`).join("")}${hoyF.map(u=>`<div class="item"><div class="t"><b>${esc(u.l.name||"")}</b><p>Hoy: ${esc(u.t)}</p></div><button class="btn sm" data-cust="${u.l.id}">Ficha</button></div>`).join("")}${riesgo.map(l=>`<div class="item"><div class="t"><b>${esc(l.name||"")}</b><p>En riesgo: ${esc(riskOf(l).join(" · "))}</p></div><button class="btn sm" data-cust="${l.id}">Ficha</button></div>`).join("")}</div>`:'<p class="muted">Sus clientes están al día.</p>'}</div>
   </div>`;
 }
 

@@ -2,15 +2,15 @@
 
 Un producto de SkyNet Genesis · contacto@skynetgenesis.com · WhatsApp 304 437 5758
 
-**Agente-IA es un agente de atención al cliente que trabaja para cada empresa, todos los días.** Su asistente, **SofIA** (cada empresa puede cambiarle el nombre), acompaña al cliente en todo el camino:
+**Agente-IA es un agente de atención al cliente que trabaja para cada empresa, todos los días.** Su asistente, **Laura** (cada empresa puede cambiarle el nombre), acompaña al cliente en todo el camino:
 
 1. **Atiende** a quien escribe por la página web, Instagram, Facebook (Messenger), correo o formularios, a cualquier hora.
 2. **Hace seguimiento** a los interesados hasta que compran (o dicen que no), con citas y un tablero de prospectos.
-3. **Posventa:** cuando la persona compra pasa a *Clientes activos*. SofIA le pregunta cómo le fue a los 3 días, al mes, a los 6 meses y al año, y mide la satisfacción de 1 a 5.
+3. **Posventa:** cuando la persona compra pasa a *Clientes activos*. Laura le pregunta cómo le fue a los 3 días, al mes, a los 6 meses y al año, y mide la satisfacción de 1 a 5.
 4. **Fidelización:** felicita al cliente en su cumpleaños, en el de sus familiares (solo con autorización, Ley 1581) y en el aniversario de la compra.
-5. **Soporte:** si un cliente reporta un problema, SofIA abre un caso, le avisa a una persona del equipo y alerta si el caso lleva días sin resolverse o si el cliente está en riesgo de irse.
+5. **Soporte:** si un cliente reporta un problema, Laura abre un caso, le avisa a una persona del equipo y alerta si el caso lleva días sin resolverse o si el cliente está en riesgo de irse.
 
-Módulo de pago del Market: **SofIA con inteligencia artificial** (planes Profesional y Empresarial, después del primer pago). SofIA siempre responde primero con las reglas, sin costo; la IA solo entra cuando las reglas no saben la respuesta y la empresa tiene un paquete:
+Módulo de pago del Market: **Laura con inteligencia artificial** (planes Profesional y Empresarial, después del primer pago). Laura siempre responde primero con las reglas, sin costo; la IA solo entra cuando las reglas no saben la respuesta y la empresa tiene un paquete:
 
 | Paquete (30 días) | Precio | Plan en el firmador Bold |
 |---|---|---|
@@ -18,9 +18,9 @@ Módulo de pago del Market: **SofIA con inteligencia artificial** (planes Profes
 | 2.000 respuestas | $179.000 | `agente-ia:ia2000` |
 | 6.000 respuestas | $449.000 | `agente-ia:ia6000` |
 
-Para que nunca haya pérdidas, el servidor pone cinco topes: 1 crédito por respuesta con IA; tope de gasto por empresa del 45 % de lo que pagó; tope mensual de toda la plataforma (`AI_TOPE_USD_MES`, US$40); máximo 25 respuestas con IA por conversación al día; y sin créditos, sin plan, vencido o en la demostración, SofIA vuelve a las reglas. Los precios se calcularon con el modelo más caro posible (Haiku 4.5: US$1/US$5 por millón de tokens, dólar a $4.300) más la comisión de Bold; con Haiku 5.5 el costo real es unas 10 veces menor. Revisar los precios cada mes (directiva).
+Para que nunca haya pérdidas, el servidor pone cinco topes: 1 crédito por respuesta con IA; tope de gasto por empresa del 45 % de lo que pagó; tope mensual de toda la plataforma (`AI_TOPE_USD_MES`, US$40); máximo 25 respuestas con IA por conversación al día; y sin créditos, sin plan, vencido o en la demostración, Laura vuelve a las reglas. Los precios se calcularon con el modelo más caro posible (Haiku 4.5: US$1/US$5 por millón de tokens, dólar a $4.300) más la comisión de Bold; con Haiku 5.5 el costo real es unas 10 veces menor. Revisar los precios cada mes (directiva).
 
-Módulo de pago del Market: **Asesor con IA para su página web** (basado en Dayana, de poliandes.com). En el chat de la página de la empresa, SofIA responde CADA mensaje con IA (usa los mismos paquetes y topes): lee la página web de la empresa (hasta 8 direcciones; se relee cada lunes y con «Leer la página ahora»), las Notas del asesor y la Base de conocimiento; lleva al visitante a comprar y no deja ir ningún contacto (pide nombre y celular con autorización Ley 1581). Solo responde en los dominios que registre la empresa; las tarjetas y claves que escriba un visitante se ocultan (no se guardan ni van a la IA); la lectura de páginas solo acepta direcciones públicas de internet. El texto que va a la IA tiene tope (≈7.000 letras de la página) para que cada respuesta cueste menos del 45 % de lo pagado (≈$20-30 por respuesta con Haiku 4.5). Panel con interesados, preguntas sin respuesta y resumen diario por correo. Sin paquete, el chat sigue con las respuestas automáticas.
+Módulo de pago del Market: **Asesor con IA para su página web** (basado en Dayana, de poliandes.com). En el chat de la página de la empresa, Laura responde CADA mensaje con IA (usa los mismos paquetes y topes): lee la página web de la empresa (hasta 8 direcciones; se relee cada lunes y con «Leer la página ahora»), las Notas del asesor y la Base de conocimiento; lleva al visitante a comprar y no deja ir ningún contacto (pide nombre y celular con autorización Ley 1581). Solo responde en los dominios que registre la empresa; las tarjetas y claves que escriba un visitante se ocultan (no se guardan ni van a la IA); la lectura de páginas solo acepta direcciones públicas de internet. El texto que va a la IA tiene tope (≈7.000 letras de la página) para que cada respuesta cueste menos del 45 % de lo pagado (≈$20-30 por respuesta con Haiku 4.5). Panel con interesados, preguntas sin respuesta y resumen diario por correo. Sin paquete, el chat sigue con las respuestas automáticas.
 
 Módulo opcional: **Recordatorios de pago** a los clientes de la empresa (apagado por defecto; respeta la Ley 2300).
 

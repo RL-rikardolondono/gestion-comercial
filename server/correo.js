@@ -2,7 +2,7 @@
 // Cada correo que Agente-IA le manda a un cliente lleva como «responder a» una dirección propia de esa conversación:
 //   r.<empresa>.<prospecto>.<firma>@respuestas.skynetgenesis.com
 // Brevo recibe la respuesta (registros MX del subdominio) y la entrega a este servidor (webhook «inbound»).
-// La respuesta entra a la conversación del cliente como si hubiera escrito en el chat: SofIA responde por correo,
+// La respuesta entra a la conversación del cliente como si hubiera escrito en el chat: Laura responde por correo,
 // el equipo recibe el aviso y queda todo en la Bandeja. La firma impide que alguien invente direcciones.
 const crypto = require("crypto");
 const db = require("./db");

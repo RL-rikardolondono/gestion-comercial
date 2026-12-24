@@ -1,5 +1,5 @@
 // «Cerebro externo»: para empresas que ya tienen su propia asesora con IA (POLIANDES → Dayana, en www.poliandes.com),
-// SofIA no usa una base de conocimientos aparte: le pasa cada mensaje a esa asesora y responde con lo que ella diga.
+// Laura no usa una base de conocimientos aparte: le pasa cada mensaje a esa asesora y responde con lo que ella diga.
 // Así hay UNA sola base de conocimientos (la de Dayana, que se actualiza primero) y nunca dos versiones distintas.
 // Configuración (solo personal de SkyNet Genesis), en tenants/{tid}/config/main:
 //   cerebro: { tipo: "dayana", url: "https://skynetgenesis.com/dayana/chat.php", origen: "https://www.poliandes.com",

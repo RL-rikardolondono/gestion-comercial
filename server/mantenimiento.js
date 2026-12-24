@@ -161,12 +161,12 @@ async function resetDemo(now) {
 const ACTIVE_DAYS = 180, CLOSED_DAYS = 90;
 async function archiveTenant(tid, now = Date.now()) {
   let n = 0;
-  // Clientes ganados que se archivaron con la regla anterior vuelven a la lista: SofIA los sigue acompañando
+  // Clientes ganados que se archivaron con la regla anterior vuelven a la lista: Laura los sigue acompañando
   const back = await db.pool.query("SELECT path, data FROM docs WHERE parent=$1 AND data->>'stage' = 'ganado' LIMIT 200", [`tenants/${tid}/archive`]);
   for (const r of back.rows) { const id = r.path.split("/").pop(), l = { ...r.data }; delete l.archivedAt; delete l.p10; await db.setDoc(`tenants/${tid}/leads/${id}`, { ...l, updatedAt: now }); await db.delDoc(r.path); }
   for (const x of await db.listCol(`tenants/${tid}/leads`)) {
     const l = x.data, last = Math.max(l.updatedAt || 0, l.lastInboundAt || 0, l.lastOutboundAt || 0, l.createdAt || 0);
-    // Los clientes ganados no se archivan: SofIA los sigue acompañando (posventa y fidelización)
+    // Los clientes ganados no se archivan: Laura los sigue acompañando (posventa y fidelización)
     if (l.stage === "ganado") { if ((l.messages || []).length > 40 && now - last > ACTIVE_DAYS * DAY) await db.setDoc(`tenants/${tid}/leads/${x.id}`, { ...l, messages: l.messages.slice(-40) }); continue; }
     if (now - last < (l.stage === "perdido" ? CLOSED_DAYS : ACTIVE_DAYS) * DAY) continue;
     await db.setDoc(`tenants/${tid}/archive/${x.id}`, { ...l, messages: (l.messages || []).slice(-20), archivedAt: now, p10: String(l.phone || "").replace(/\D/g, "").slice(-10) });

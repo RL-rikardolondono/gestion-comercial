@@ -1,5 +1,5 @@
 // Módulo del Market «Asesor con IA para su página web» (basado en Dayana, la asesora de poliandes.com).
-// SofIA atiende el chat de la página de la empresa con inteligencia artificial en CADA respuesta, con lo que dice la
+// Laura atiende el chat de la página de la empresa con inteligencia artificial en CADA respuesta, con lo que dice la
 // página web de la empresa (la lee el servidor), sus Notas y su base de conocimiento. Objetivo comercial: llevar a la
 // compra y no dejar ir ningún contacto. Se cobra con los mismos paquetes de respuestas con IA (Bold), con los mismos topes.
 // Para que cada respuesta quepa en el 45 % de lo pagado, el texto que se manda a la IA tiene un tope fijo (ver TOPE_*).

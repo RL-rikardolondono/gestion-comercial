@@ -155,7 +155,7 @@ async function enviarEnlace(u, origin, send, motivo = "olvido") {
     return { dueno: false };
   }
   if (motivo === "registro") {
-    await send(u.email, "Bienvenido a Agente-IA · cree su contraseña", `¡Bienvenido a Agente-IA!\n\nSu empresa ya tiene 15 días de prueba gratis, sin tarjeta.\n\nAbra este enlace (vale por 24 horas) y cree su contraseña:\n${link}\n\nDespués ingrese con este correo (${u.email}) y complete la base de conocimiento de su empresa: con eso SofIA empieza a responderles a sus clientes.\n\nSi usted no creó esta cuenta, ignore este correo.\n\nSoporte: WhatsApp 304 437 5758 · soporte@skynetgenesis.com\nAgente-IA es un producto de SkyNet Genesis.`);
+    await send(u.email, "Bienvenido a Agente-IA · cree su contraseña", `¡Bienvenido a Agente-IA!\n\nSu empresa ya tiene 15 días de prueba gratis, sin tarjeta.\n\nAbra este enlace (vale por 24 horas) y cree su contraseña:\n${link}\n\nDespués ingrese con este correo (${u.email}) y complete la base de conocimiento de su empresa: con eso Laura empieza a responderles a sus clientes.\n\nSi usted no creó esta cuenta, ignore este correo.\n\nSoporte: WhatsApp 304 437 5758 · soporte@skynetgenesis.com\nAgente-IA es un producto de SkyNet Genesis.`);
     return { dueno: false };
   }
   const txt = motivo === "sa"

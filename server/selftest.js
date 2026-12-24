@@ -135,8 +135,8 @@ const ok = (c, msg) => { console.log((c ? "✔ " : "✘ ") + msg); if (!c) proce
   ok(((await call(A, "GET", "/api/col?path=boldpagos")).b.docs || []).every((x) => x.data.tid === "t1"), "cada empresa ve solo sus recibos");
   await call(A, "PUT", "/api/doc", { path: "tenants/t1", data: { ...t1p, paidUntil: "2099-12-31", trialUntil: "2099-12-31" } });
   ok((await call(P, "GET", "/api/doc?path=tenants/t1")).b.data.paidUntil === finActual, "la empresa no puede cambiarse «Pagado hasta»");
-  // Módulo de pago: SofIA con inteligencia artificial (paquetes prepagados con Bold)
-  ok((await call(A, "POST", "/api/ai", { input: "hola" })).s === 403, "la empresa no usa IA libre: solo con paquetes en las respuestas de SofIA");
+  // Módulo de pago: Laura con inteligencia artificial (paquetes prepagados con Bold)
+  ok((await call(A, "POST", "/api/ai", { input: "hola" })).s === 403, "la empresa no usa IA libre: solo con paquetes en las respuestas de Laura");
   const FIA = await call(A, "POST", "/api/bold/firma", { pack: "ia500" });
   ok(FIA.s === 200 && FIA.b.plan === "agente-ia:ia500" && FIA.b.valor === 59000, "el administrador pide la firma del paquete de 500 respuestas ($59.000)");
   ok((await call(A, "POST", "/api/bold/firma", { pack: "ia999" })).s === 400, "un paquete que no existe se rechaza");
@@ -168,7 +168,7 @@ const ok = (c, msg) => { console.log((c ? "✔ " : "✘ ") + msg); if (!c) proce
   ok((await call(null, "POST", "/api/auth/olvido", { email: "nadie@x.co" })).s === 200, "recuperar contraseña no revela si el correo existe");
   ok((await call(null, "POST", "/api/auth/reset", { token: "falso", password: "Nueva12345" })).s === 400, "un enlace de recuperación falso no sirve");
   await call(P, "PUT", "/api/doc", { path: "tenants/t1", data: { ...t1b, paidUntil: "2099-12-31" } });
-  // Posventa y fidelización: SofIA felicita al cliente y abre un caso cuando reporta un problema
+  // Posventa y fidelización: Laura felicita al cliente y abre un caso cuando reporta un problema
   const cfg = (await call(P, "GET", "/api/doc?path=tenants/t1/config/main")).b.data;
   await call(P, "PUT", "/api/doc", { path: "tenants/t1/config/main", data: { ...cfg, care: { on: true, hourFrom: 0, hourTo: 24 } } });
   const hoy = new Date(Date.now() - 5 * 3600e3).toISOString().slice(5, 10);
@@ -178,9 +178,9 @@ const ok = (c, msg) => { console.log((c ? "✔ " : "✘ ") + msg); if (!c) proce
   const bo = new Date(Date.now() - 5 * 3600e3), wd = bo.getUTCDay(), hh = bo.getUTCHours();
   const habil = wd !== 0 && !require("./engine").isHoliday(Date.now()) && (wd === 6 ? hh >= 8 && hh < 15 : hh >= 9 && hh < 19);
   if (habil) {
-    ok(c1.messages.some((m) => m.from === "auto" && /Feliz cumpleaños, Marta/.test(m.text)), "SofIA felicita al cliente el día de su cumpleaños");
+    ok(c1.messages.some((m) => m.from === "auto" && /Feliz cumpleaños, Marta/.test(m.text)), "Laura felicita al cliente el día de su cumpleaños");
     ok(c1.messages.filter((m) => m.care).length === 1, "máximo un mensaje de acompañamiento por día");
-  } else ok(!c1.messages.some((m) => m.care), "fuera del horario de la Ley 2300 SofIA no escribe (se prueba el saludo en horario hábil)");
+  } else ok(!c1.messages.some((m) => m.care), "fuera del horario de la Ley 2300 Laura no escribe (se prueba el saludo en horario hábil)");
   ok(!c1.messages.some((m) => /Tomás/.test(m.text)), "no felicita a la familia sin autorización de datos");
   await call(A, "POST", "/api/engine/run", {});
   ok((await call(A, "GET", "/api/doc?path=tenants/t1/leads/cli1")).b.data.messages.filter((m) => m.care).length === (habil ? 1 : 0), "no repite el saludo el mismo día");
@@ -193,7 +193,7 @@ const ok = (c, msg) => { console.log((c ? "✔ " : "✘ ") + msg); if (!c) proce
     const R = await call(null, "POST", "/api/public/t1/chat", { sid: "cli-web-1", text: "Tengo un problema, el equipo no funciona" });
     const cc = (await call(A, "GET", "/api/doc?path=tenants/t1/leads/" + cw.id)).b.data;
     ok((cc.cases || []).some((x) => x.status === "abierto") && cc.handoff, "un cliente activo con un problema abre un caso de soporte y pasa a una persona");
-    ok(R.s === 200 && cc.messages.some((m) => m.caso), "SofIA le confirma al cliente que su caso quedó registrado"); }
+    ok(R.s === 200 && cc.messages.some((m) => m.caso), "Laura le confirma al cliente que su caso quedó registrado"); }
   else ok(false, "no se encontró el cliente del chat web");
   console.log(process.exitCode ? "\nHay pruebas fallidas" : "\nTodas las pruebas pasaron");
 })();

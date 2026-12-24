@@ -1,4 +1,4 @@
-// Posventa y fidelización: SofIA acompaña al cliente después de la compra.
+// Posventa y fidelización: Laura acompaña al cliente después de la compra.
 // Felicita en cumpleaños (del cliente y de su familia), celebra el aniversario de la compra y otras fechas,
 // hace el plan de posventa, pregunta la satisfacción de vez en cuando y abre un caso de soporte cuando hay un problema.
 const DAY = 864e5, TZ = -5;

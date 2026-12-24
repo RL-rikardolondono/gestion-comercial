@@ -9,7 +9,7 @@ const ch = require("./channels");
 const docs = require("./docs");
 const BOT = require("./bot");
 const CEREBRO = require("./cerebro");
-const IA = require("./ia"); // módulo de pago «SofIA con inteligencia artificial»
+const IA = require("./ia"); // módulo de pago «Laura con inteligencia artificial»
 const ASESOR = require("./asesor"); // módulo de pago «Asesor con IA para su página web»
 
 const SYSTEM = docs.SYSTEM; // el motor escribe con el usuario interno (no se puede suplantar con un id)
@@ -245,7 +245,7 @@ async function handleInbound(tid, { channel, key, phone, name, email, text, extI
   }
   l.awaiting = "empresa"; l.followStep = 0; if (l.stage === "perdido") setStage(l, "contactado");
   await saveLead(ctx, l);
-  // Si el cliente se dio de baja y vuelve a escribir, SofIA le responde (él inició la conversación); los seguimientos automáticos siguen apagados
+  // Si el cliente se dio de baja y vuelve a escribir, Laura le responde (él inició la conversación); los seguimientos automáticos siguen apagados
   const canBot = ctx.config.autoReply !== false && (!l.followPaused || l.optOut) && ctx.tenant.status !== "suspendido" && !cobro.cerrada(ctx.tenant) && !atiendePersona(l, t);
   if (canBot) await botAnswer(ctx, l);
   const fin = ctx.leads.get(l.id) || l;
@@ -276,7 +276,7 @@ async function avisarEquipo(ctx, l, motivo) {
 
 /* ---------- envío real de lo que la app escribe (bandeja de salida) ---------- */
 const OUT = new Set(["bot", "auto", "agente"]);
-// SofIA sigue atendiendo aunque haya pedido asesor; se calla solo si una persona del equipo escribió en esa conversación en las últimas 12 horas
+// Laura sigue atendiendo aunque haya pedido asesor; se calla solo si una persona del equipo escribió en esa conversación en las últimas 12 horas
 const atiendePersona = (l, t = Date.now()) => (l.messages || []).some((m) => m.from === "agente" && t - (m.at || 0) < 12 * 3600e3);
 // Después de un envío (que puede tardar), se guardan SOLO las marcas de entrega sobre la versión más reciente,
 // para no borrar un mensaje que el cliente escribió mientras tanto.
@@ -287,13 +287,13 @@ async function saveMarks(path, arrKey, keyOf, mine) {
   await db.setDoc(path, { ...cur.data, [arrKey]: arr }); // sin ganchos, para no repetir el envío
 }
 const isDemoT = (ctx) => !!(ctx.tenant && ctx.tenant.demo);
-// Las respuestas de los clientes a los correos van a la empresa (correo de atención o el de su administrador), no a SofIA
+// Las respuestas de los clientes a los correos van a la empresa (correo de atención o el de su administrador), no a Laura
 const replyOf = (ctx) => (ctx.conns.email && ctx.conns.email.data && ctx.conns.email.data.address) || (ctx.biz.digest && /@/.test(ctx.biz.digest.to || "") && ctx.biz.digest.to) || ((ctx.users || []).find((u) => u.role === "admin" && u.active !== false && u.email) || {}).email || "";
 // Un mensaje de la conversación enviado por correo: saludo, las instrucciones del chat adaptadas al correo y firma de la empresa
 function correoTexto(ctx, l, text) {
   const n = first(l.name), c = ctx.config;
   const t = String(text || "").replace(/Responda con el número( que prefiera)?\./g, "Responda este correo con el número$1.").replace(/Responda (\d)\b/g, "Responda este correo con un $1");
-  return `${n ? "Hola, " + n + ":" : "Hola:"}\n\n${t}\n\nCordialmente,\n${c.assistant || "SofIA"} · ${c.company || ""}${c.phone ? "\nTeléfono: " + c.phone : ""}`;
+  return `${n ? "Hola, " + n + ":" : "Hola:"}\n\n${t}\n\nCordialmente,\n${c.assistant || "Laura"} · ${c.company || ""}${c.phone ? "\nTeléfono: " + c.phone : ""}`;
 }
 async function dispatchLead(tid, path, l, ctx0) {
   if (!l || l.demo || l.sim || !Array.isArray(l.messages)) return;
@@ -426,7 +426,7 @@ async function runCare(ctx) {
   const today = care.dayKey(now);
   for (const l of ctx.leads.values()) {
     if (l.stage !== "ganado" || l.optOut || l.demo || l.sim || l.followPaused || l.careDay === today) continue;
-    // Con un caso abierto o esperando a una persona, SofIA no envía saludos: primero se resuelve
+    // Con un caso abierto o esperando a una persona, Laura no envía saludos: primero se resuelve
     // (un «quiero hablar con un asesor» de hace más de una semana, de antes de la compra, ya no frena la posventa)
     // Un caso abierto frena todo; un pedido reciente de hablar con una persona solo frena la posventa, no las felicitaciones
     if ((l.cases || []).some((x) => x.status === "abierto")) continue;
@@ -487,7 +487,7 @@ const MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "
 function valorTexto(ctx, desde, hasta) {
   const en = (ts) => ts && ts >= desde && ts < hasta;
   const L = [...ctx.leads.values()].filter((l) => !l.demo && !l.sim);
-  const asis = ctx.config.assistant || "SofIA";
+  const asis = ctx.config.assistant || "Laura";
   const msgs = L.flatMap((l) => (l.messages || []).map((m) => ({ ...m, l })));
   const conv = L.filter((l) => (l.messages || []).some((m) => m.from === "cliente" && en(m.at)));
   const bot = msgs.filter((m) => m.from === "bot" && en(m.at));
@@ -547,7 +547,7 @@ async function runValor(ctx) {
 const PAGO_TXT = "Pague en línea desde Agente-IA con todos los medios de pago (tarjeta débito o crédito, PSE, Nequi, llave Bre-B).";
 const BILL_STEPS = [
   { offset: -3, text: "Hola {empresa}, ya está disponible su mensualidad de Agente-IA de {periodo} por {saldo}. Puede pagarla hasta el {vence}. Desde el día 5 verá un aviso y, si no se ha pagado, el {cierre} se cierra el acceso. {pago}" },
-  { offset: 1, text: "{empresa}, su mensualidad de Agente-IA de {periodo} ({saldo}) sigue sin pagar. Quedan 5 días: si no se paga, el {cierre} se cierra el acceso y SofIA deja de responderles a sus clientes. {pago}" },
+  { offset: 1, text: "{empresa}, su mensualidad de Agente-IA de {periodo} ({saldo}) sigue sin pagar. Quedan 5 días: si no se paga, el {cierre} se cierra el acceso y Laura deja de responderles a sus clientes. {pago}" },
   { offset: 2, text: "{empresa}, quedan 4 días para pagar la mensualidad de Agente-IA de {periodo} ({saldo}). El {cierre} se cierra el acceso si no se ha pagado. {pago}" },
   { offset: 3, text: "{empresa}, quedan 3 días para pagar la mensualidad de Agente-IA de {periodo} ({saldo}). El {cierre} se cierra el acceso si no se ha pagado. {pago}" },
   { offset: 4, text: "{empresa}, quedan 2 días para pagar la mensualidad de Agente-IA de {periodo} ({saldo}). El {cierre} se cierra el acceso si no se ha pagado. {pago}" },
