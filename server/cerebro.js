@@ -134,7 +134,7 @@ async function post(x, accion, body) {
   const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), 45000);
   try {
     const r = await fetch(x.url + "?a=" + accion, { method: "POST", signal: ctl.signal,
-      headers: { "Content-Type": x.texto ? "text/plain;charset=UTF-8" : "application/json", "X-Agente-Conv": String(body.conv || ""), Origin: x.origen || "https://www.poliandes.com", Referer: (x.web || "https://www.poliandes.com/") + "?canal=agente-ia" },
+      headers: { "Content-Type": x.texto ? "text/plain;charset=UTF-8" : "application/json", "X-Agente-Conv": String(body.conv || ""), "X-Agente-Llave": process.env.ASESORES_LLAVE || "", Origin: x.origen || "https://www.poliandes.com", Referer: (x.web || "https://www.poliandes.com/") + "?canal=agente-ia" },
       body: JSON.stringify(body) });
     return await r.json().catch(() => ({ ok: false }));
   } finally { clearTimeout(tm); }
